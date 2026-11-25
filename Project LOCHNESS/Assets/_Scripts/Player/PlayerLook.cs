@@ -9,6 +9,9 @@ namespace Lochness.Player
     /// Yaw is stored relative to the player's parent (world when unparented, the seat when seated),
     /// so it can be limited around a reference direction and animated by other components.
     /// </summary>
+    // Runs before CinemachineBrain (order 0) so the camera never lags the target by a frame —
+    // otherwise anything parented to the camera target (the rod) visibly jitters while turning.
+    [DefaultExecutionOrder(-100)]
     [RequireComponent(typeof(PlayerInputReader))]
     public class PlayerLook : MonoBehaviour
     {

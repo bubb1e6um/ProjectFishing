@@ -149,7 +149,12 @@ namespace Lochness.EditorTools
             for (int i = 0; i < 32; i++)
                 Physics.IgnoreLayerCollision(blocker, i, i != player);
 
-            // Persist the matrix to ProjectSettings/DynamicsManager.asset.
+            SaveProjectPhysicsSettings();
+        }
+
+        /// <summary>Persist the layer collision matrix to ProjectSettings/DynamicsManager.asset.</summary>
+        public static void SaveProjectPhysicsSettings()
+        {
             Object[] assets = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/DynamicsManager.asset");
             if (assets.Length > 0)
             {
@@ -158,7 +163,7 @@ namespace Lochness.EditorTools
             }
         }
 
-        private static int EnsureLayer(string name, int preferredIndex)
+        public static int EnsureLayer(string name, int preferredIndex)
         {
             int existing = LayerMask.NameToLayer(name);
             if (existing >= 0) return existing;

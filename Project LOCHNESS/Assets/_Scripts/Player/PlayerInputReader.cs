@@ -18,12 +18,20 @@ namespace Lochness.Player
         private InputAction _jump;
         private InputAction _sprint;
         private InputAction _sit;
+        private InputAction _attack;
+        private InputAction _interact;
 
         public Vector2 Move => _move != null ? _move.ReadValue<Vector2>() : Vector2.zero;
         public Vector2 Look => _look != null ? _look.ReadValue<Vector2>() : Vector2.zero;
         public bool JumpPressed => _jump != null && _jump.WasPressedThisFrame();
         public bool SprintHeld => _sprint != null && _sprint.IsPressed();
         public bool SitPressed => _sit != null && _sit.WasPressedThisFrame();
+        /// <summary>Left mouse button / gamepad West pressed this frame: start the wind-up, reel in, strike.</summary>
+        public bool CastPressed => _attack != null && _attack.WasPressedThisFrame();
+        /// <summary>Left mouse button / gamepad West held: winding up; releasing it casts.</summary>
+        public bool CastHeld => _attack != null && _attack.IsPressed();
+        /// <summary>E / gamepad North pressed this frame: take the fish off the hook.</summary>
+        public bool InteractPressed => _interact != null && _interact.WasPressedThisFrame();
 
         /// <summary>True when the last look input came from a mouse (delta in pixels, not per-second).</summary>
         public bool LookIsMouse => _look?.activeControl?.device is Mouse;
@@ -42,7 +50,9 @@ namespace Lochness.Player
             _look = map.FindAction("Look", true);
             _jump = map.FindAction("Jump", true);
             _sprint = map.FindAction("Sprint", true);
+            _attack = map.FindAction("Attack", false);
             _sit = map.FindAction("Sit", false);
+            _interact = map.FindAction("Interact", false);
             if (_sit == null)
                 Debug.LogWarning($"{nameof(PlayerInputReader)}: action 'Sit' not found in '{actionMapName}'.", this);
         }
