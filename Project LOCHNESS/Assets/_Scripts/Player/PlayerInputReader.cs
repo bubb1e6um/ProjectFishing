@@ -20,6 +20,8 @@ namespace Lochness.Player
         private InputAction _sit;
         private InputAction _attack;
         private InputAction _interact;
+        private InputAction _rowLeft;
+        private InputAction _rowRight;
 
         public Vector2 Move => _move != null ? _move.ReadValue<Vector2>() : Vector2.zero;
         public Vector2 Look => _look != null ? _look.ReadValue<Vector2>() : Vector2.zero;
@@ -32,6 +34,10 @@ namespace Lochness.Player
         public bool CastHeld => _attack != null && _attack.IsPressed();
         /// <summary>E / gamepad North pressed this frame: take the fish off the hook.</summary>
         public bool InteractPressed => _interact != null && _interact.WasPressedThisFrame();
+        /// <summary>A / left trigger held: row with the left oar (only used while seated).</summary>
+        public bool RowLeftHeld => _rowLeft != null && _rowLeft.IsPressed();
+        /// <summary>D / right trigger held: row with the right oar (only used while seated).</summary>
+        public bool RowRightHeld => _rowRight != null && _rowRight.IsPressed();
 
         /// <summary>True when the last look input came from a mouse (delta in pixels, not per-second).</summary>
         public bool LookIsMouse => _look?.activeControl?.device is Mouse;
@@ -53,6 +59,8 @@ namespace Lochness.Player
             _attack = map.FindAction("Attack", false);
             _sit = map.FindAction("Sit", false);
             _interact = map.FindAction("Interact", false);
+            _rowLeft = map.FindAction("RowLeft", false);
+            _rowRight = map.FindAction("RowRight", false);
             if (_sit == null)
                 Debug.LogWarning($"{nameof(PlayerInputReader)}: action 'Sit' not found in '{actionMapName}'.", this);
         }

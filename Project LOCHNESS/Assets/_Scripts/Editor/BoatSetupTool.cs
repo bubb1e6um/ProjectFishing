@@ -7,7 +7,9 @@ namespace Lochness.EditorTools
 {
     /// <summary>
     /// Tools > Lochness > Setup RowBoat: creates invisible player-only walls around the boat deck,
-    /// the central seat, and the physics layers they rely on. Safe to re-run: walls are rebuilt.
+    /// the central seat, the physics layers they rely on, and the rowing rig (Rigidbody, oarlocks,
+    /// BoatOar / BoatOarVisual / BoatRowingController / BoatWaterDrag).
+    /// Safe to re-run: walls are rebuilt, existing seat / oarlock positions and tuned values are kept.
     /// </summary>
     public static class BoatSetupTool
     {
@@ -20,6 +22,13 @@ namespace Lochness.EditorTools
         private const string WaterName = "WaterPlane";
         private const string BoundsName = "PlayerBounds";
         private const string SeatName = "CenterSeat";
+        private const string OarlockLeftName = "OarlockL";
+        private const string OarlockRightName = "OarlockR";
+        private const string OarPivotName = "OarPivot";
+
+        private const float BoatMass = 150f;          // hull + rower
+        private const float OarlockHalfWidth = 0.72f; // on the gunwale, boat local X
+        private const float OarlockHeight = 0.62f;    // gunwale top, boat local Y
 
         // Inner outline of the walkable deck in RowBoat local space (x = half width, z along the hull).
         // Bow is at -Z. Measured from rowboat.fbx; tweak the generated boxes in the scene if needed.
@@ -54,7 +63,7 @@ namespace Lochness.EditorTools
             int blocker = EnsureLayer(PlayerBlockerLayer, 7);
             int boatLayer = EnsureLayer(BoatLayer, 8);
             int water = LayerMask.NameToLayer(WaterLayer);
-            ConfigureCollisionMatrix(player, blocker);
+            ConfigureCollisionMatrix(player, blocker, boatLayer, water);
 
             Undo.SetCurrentGroupName("Setup RowBoat");
             int undoGroup = Undo.GetCurrentGroup();
@@ -76,7 +85,8 @@ namespace Lochness.EditorTools
             }
 
             BuildWalls(boat.transform, blocker);
-            BuildSeat(boat.transform, boatLayer);
+            BoatSeat seat = BuildSeat(boat.transform, boatLayer);
+            BuildRowing(boat, seat, boatLayer);
 
             Undo.CollapseUndoOperations(undoGroup);
             EditorSceneManager.MarkSceneDirty(boat.scene);
@@ -126,7 +136,7 @@ namespace Lochness.EditorTools
             }
         }
 
-        private static void BuildSeat(Transform boat, int layer)
+        private static BoatSeat BuildSeat(Transform boat, int layer)
         {
             Transform seatT = boat.Find(SeatName);
             if (seatT == null)
@@ -135,19 +145,92 @@ namespace Lochness.EditorTools
                 Undo.RegisterCreatedObjectUndo(go, "Create Seat");
                 seatT = go.transform;
                 seatT.SetParent(boat, false);
+                // Only place a new seat: an existing one may have been adjusted in the scene.
+                seatT.localPosition = SeatLocalPosition;
+                seatT.localRotation = SeatLocalRotation;
             }
-            Undo.RecordObject(seatT, "Position Seat");
+            Undo.RecordObject(seatT.gameObject, "Seat layer");
             seatT.gameObject.layer = layer;
-            seatT.localPosition = SeatLocalPosition;
-            seatT.localRotation = SeatLocalRotation;
-            if (seatT.GetComponent<BoatSeat>() == null) Undo.AddComponent<BoatSeat>(seatT.gameObject);
+            BoatSeat seat = seatT.GetComponent<BoatSeat>();
+            if (seat == null) seat = Undo.AddComponent<BoatSeat>(seatT.gameObject);
+            return seat;
         }
 
-        /// <summary>PlayerBlocker collides with the Player layer only.</summary>
-        private static void ConfigureCollisionMatrix(int player, int blocker)
+        private static void BuildRowing(GameObject boat, BoatSeat seat, int layer)
+        {
+            var body = boat.GetComponent<Rigidbody>();
+            if (body == null) body = Undo.AddComponent<Rigidbody>(boat);
+            Undo.RecordObject(body, "Configure boat Rigidbody");
+            body.mass = BoatMass;
+            body.useGravity = false;
+            body.isKinematic = false;
+            body.linearDamping = 0f; // all resistance is in BoatWaterDrag
+            body.angularDamping = 0f;
+            body.constraints = RigidbodyConstraints.FreezePositionY
+                               | RigidbodyConstraints.FreezeRotationX
+                               | RigidbodyConstraints.FreezeRotationZ;
+            body.interpolation = RigidbodyInterpolation.Interpolate; // seat, player and camera ride on it
+            body.collisionDetectionMode = CollisionDetectionMode.Discrete;
+
+            float seatZ = seat != null ? boat.transform.InverseTransformPoint(seat.transform.position).z : 0f;
+            BoatOar left = BuildOarlock(boat.transform, OarlockLeftName, OarSide.Left,
+                new Vector3(OarlockHalfWidth, OarlockHeight, seatZ), layer);
+            BoatOar right = BuildOarlock(boat.transform, OarlockRightName, OarSide.Right,
+                new Vector3(-OarlockHalfWidth, OarlockHeight, seatZ), layer);
+
+            if (boat.GetComponent<BoatWaterDrag>() == null) Undo.AddComponent<BoatWaterDrag>(boat);
+            var rowing = boat.GetComponent<BoatRowingController>();
+            if (rowing == null) rowing = Undo.AddComponent<BoatRowingController>(boat);
+
+            var so = new SerializedObject(rowing);
+            so.FindProperty("seat").objectReferenceValue = seat;
+            so.FindProperty("leftOar").objectReferenceValue = left;
+            so.FindProperty("rightOar").objectReferenceValue = right;
+            so.ApplyModifiedProperties();
+        }
+
+        private static BoatOar BuildOarlock(Transform boat, string name, OarSide side, Vector3 localPos, int layer)
+        {
+            Transform lockT = boat.Find(name);
+            if (lockT == null)
+            {
+                var go = new GameObject(name) { layer = layer };
+                Undo.RegisterCreatedObjectUndo(go, "Create " + name);
+                lockT = go.transform;
+                lockT.SetParent(boat, false);
+                lockT.localPosition = localPos; // new only: keep hand-tuned positions on re-run
+                lockT.localRotation = Quaternion.identity;
+            }
+
+            Transform pivot = lockT.Find(OarPivotName);
+            if (pivot == null)
+            {
+                var go = new GameObject(OarPivotName) { layer = layer };
+                Undo.RegisterCreatedObjectUndo(go, "Create " + OarPivotName);
+                pivot = go.transform;
+                pivot.SetParent(lockT, false);
+            }
+
+            BoatOar oar = lockT.GetComponent<BoatOar>();
+            if (oar == null) oar = Undo.AddComponent<BoatOar>(lockT.gameObject);
+            var oarSo = new SerializedObject(oar);
+            oarSo.FindProperty("side").enumValueIndex = (int)side;
+            oarSo.ApplyModifiedProperties();
+
+            BoatOarVisual visual = lockT.GetComponent<BoatOarVisual>();
+            if (visual == null) visual = Undo.AddComponent<BoatOarVisual>(lockT.gameObject);
+            var visSo = new SerializedObject(visual);
+            visSo.FindProperty("oarPivot").objectReferenceValue = pivot;
+            visSo.ApplyModifiedProperties();
+            return oar;
+        }
+
+        /// <summary>PlayerBlocker collides with the Player layer only; the boat doesn't collide with the water plane.</summary>
+        private static void ConfigureCollisionMatrix(int player, int blocker, int boat, int water)
         {
             for (int i = 0; i < 32; i++)
                 Physics.IgnoreLayerCollision(blocker, i, i != player);
+            if (water >= 0) Physics.IgnoreLayerCollision(boat, water, true); // floating is not a collision
 
             SaveProjectPhysicsSettings();
         }

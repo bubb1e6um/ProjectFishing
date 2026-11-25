@@ -20,6 +20,11 @@ namespace Lochness.Boat
         [SerializeField] private float interactRadius = 1.5f;
         [Tooltip("Where the player's feet go when standing up. Empty = right at the seat.")]
         [SerializeField] private Transform standUpPoint;
+        [Tooltip("Standing up is only allowed while the stand-up point moves slower than this (m/s). " +
+                 "The character controller isn't carried by a moving boat yet.")]
+        [SerializeField, Min(0f)] private float maxStandUpSpeed = 0.3f;
+
+        private Rigidbody _body;
 
         public float EyeHeight => eyeHeight;
         public float YawLimit => yawLimit;
@@ -28,6 +33,13 @@ namespace Lochness.Boat
 
         public GameObject Occupant { get; private set; }
         public bool IsFree => Occupant == null;
+
+        /// <summary>Speed of the stand-up point (m/s): the boat's velocity there, 0 for a static seat.</summary>
+        public float StandUpPointSpeed => _body != null ? _body.GetPointVelocity(StandUpPosition).magnitude : 0f;
+        /// <summary>False while the boat is moving faster than maxStandUpSpeed.</summary>
+        public bool CanStandUp => StandUpPointSpeed <= maxStandUpSpeed;
+
+        private void Awake() => _body = GetComponentInParent<Rigidbody>();
 
         private void OnEnable() => s_all.Add(this);
         private void OnDisable() => s_all.Remove(this);

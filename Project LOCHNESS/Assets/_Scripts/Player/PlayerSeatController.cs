@@ -51,7 +51,11 @@ namespace Lochness.Player
         {
             if (_transition != null || !_input.SitPressed) return;
 
-            if (CurrentSeat != null) StandUp();
+            if (CurrentSeat != null)
+            {
+                // The boat is moving: standing up on a moving deck isn't supported yet — ignore F.
+                if (CurrentSeat.CanStandUp) StandUp();
+            }
             else TrySit();
         }
 
