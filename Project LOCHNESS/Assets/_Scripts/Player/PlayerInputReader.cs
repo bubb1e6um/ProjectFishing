@@ -1,0 +1,53 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Lochness.Player
+{
+    /// <summary>
+    /// Reads the "Player" action map from InputSystem_Actions and exposes the values
+    /// to the other player components.
+    /// </summary>
+    [DisallowMultipleComponent]
+    public class PlayerInputReader : MonoBehaviour
+    {
+        [SerializeField] private InputActionAsset actions;
+        [SerializeField] private string actionMapName = "Player";
+
+        private InputAction _move;
+        private InputAction _look;
+        private InputAction _jump;
+        private InputAction _sprint;
+        private InputAction _sit;
+
+        public Vector2 Move => _move != null ? _move.ReadValue<Vector2>() : Vector2.zero;
+        public Vector2 Look => _look != null ? _look.ReadValue<Vector2>() : Vector2.zero;
+        public bool JumpPressed => _jump != null && _jump.WasPressedThisFrame();
+        public bool SprintHeld => _sprint != null && _sprint.IsPressed();
+        public bool SitPressed => _sit != null && _sit.WasPressedThisFrame();
+
+        /// <summary>True when the last look input came from a mouse (delta in pixels, not per-second).</summary>
+        public bool LookIsMouse => _look?.activeControl?.device is Mouse;
+
+        private void Awake()
+        {
+            if (actions == null)
+            {
+                Debug.LogError($"{nameof(PlayerInputReader)}: InputActionAsset is not assigned.", this);
+                enabled = false;
+                return;
+            }
+
+            InputActionMap map = actions.FindActionMap(actionMapName, throwIfNotFound: true);
+            _move = map.FindAction("Move", true);
+            _look = map.FindAction("Look", true);
+            _jump = map.FindAction("Jump", true);
+            _sprint = map.FindAction("Sprint", true);
+            _sit = map.FindAction("Sit", false);
+            if (_sit == null)
+                Debug.LogWarning($"{nameof(PlayerInputReader)}: action 'Sit' not found in '{actionMapName}'.", this);
+        }
+
+        private void OnEnable() => actions?.FindActionMap(actionMapName)?.Enable();
+        private void OnDisable() => actions?.FindActionMap(actionMapName)?.Disable();
+    }
+}
