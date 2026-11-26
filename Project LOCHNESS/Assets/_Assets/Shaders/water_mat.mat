@@ -21,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: water_mat
-  m_Shader: {fileID: 4800000, guid: 74659692f6350ba46b88180d9c826630, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 7883fa1b178ea1e4d9fa8eee3f01892a, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -137,14 +137,14 @@ Material:
     - _Water_Transparency: 100
     - _WaveHeight: 0
     - _Wave_Amount: 0
-    - _Wave_Speed: 0.1
+    - _Wave_Speed: 0
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Direction: {r: 0, g: 0.3, b: 0, a: 0}
+    - _Direction: {r: 0, g: 0.1, b: 0, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _Flip: {r: 1, g: 1, b: 1, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}

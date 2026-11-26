@@ -3,7 +3,12 @@ guid: 1dabf420716451d40bc4ce49c9c9586d
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: planks_mat
+    second: {fileID: 2100000, guid: 699b9852bf008d04f8db3adbf25375ed, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
