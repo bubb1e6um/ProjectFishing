@@ -65,7 +65,30 @@ namespace Lochness.Player
                 Debug.LogWarning($"{nameof(PlayerInputReader)}: action 'Sit' not found in '{actionMapName}'.", this);
         }
 
-        private void OnEnable() => actions?.FindActionMap(actionMapName)?.Enable();
+        private int _inputBlockers;
+
+        /// <summary>Something (a cutscene, a menu) is holding the controls: every value reads as "not pressed".</summary>
+        public bool IsInputBlocked => _inputBlockers > 0;
+
+        /// <summary>Block the player's controls until a matching <see cref="RemoveInputBlocker"/>. Calls are counted.</summary>
+        public void AddInputBlocker()
+        {
+            _inputBlockers++;
+            if (_inputBlockers == 1) actions?.FindActionMap(actionMapName)?.Disable();
+        }
+
+        public void RemoveInputBlocker()
+        {
+            if (_inputBlockers == 0) return;
+            _inputBlockers--;
+            if (_inputBlockers == 0 && isActiveAndEnabled) actions?.FindActionMap(actionMapName)?.Enable();
+        }
+
+        private void OnEnable()
+        {
+            if (_inputBlockers == 0) actions?.FindActionMap(actionMapName)?.Enable();
+        }
+
         private void OnDisable() => actions?.FindActionMap(actionMapName)?.Disable();
     }
 }

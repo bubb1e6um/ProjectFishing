@@ -1,4 +1,5 @@
 using System;
+using Lochness.Events;
 using UnityEngine;
 
 namespace Lochness.Player
@@ -10,6 +11,9 @@ namespace Lochness.Player
         [Tooltip("Fish caught so far.")]
         [SerializeField, Min(0)] private int count;
 
+        [Tooltip("Game event raised with the number of fish each time fish are added (drives quests). Optional.")]
+        [SerializeField] private GameEvent fishCaughtEvent;
+
         public int Count => count;
 
         /// <summary>Raised after the count changed (new count).</summary>
@@ -20,6 +24,7 @@ namespace Lochness.Player
             if (amount == 0) return;
             count = Mathf.Max(0, count + amount);
             Changed?.Invoke(count);
+            if (amount > 0 && fishCaughtEvent != null) fishCaughtEvent.Raise(amount);
         }
     }
 }
