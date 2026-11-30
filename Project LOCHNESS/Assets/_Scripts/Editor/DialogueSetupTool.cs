@@ -39,7 +39,7 @@ namespace Lochness.EditorTools
             GameEvent questCompleted = LoadOrCreate<GameEvent>(QuestCompletedEventPath, e =>
             {
                 var so = new SerializedObject(e);
-                so.FindProperty("description").stringValue = "Quest «Первый улов» (catch 3 fish) completed.";
+                so.FindProperty("description").stringValue = "Quest \"First Catch\" (catch 3 fish and put them in the bag) completed.";
                 so.ApplyModifiedPropertiesWithoutUndo();
             });
 
@@ -63,9 +63,9 @@ namespace Lochness.EditorTools
                 SerializedProperty lines = so.FindProperty("lines");
                 string[] texts =
                 {
-                    "Три рыбы... Для первого утра совсем неплохо.",
-                    "Только вода сегодня какая-то слишком тихая.",
-                    "Будто озеро затаило дыхание и чего-то ждёт.",
+                    "Three fish... Not bad for the first morning.",
+                    "But the water is far too quiet today.",
+                    "As if the lake is holding its breath, waiting for something.",
                 };
                 lines.arraySize = texts.Length;
                 for (int i = 0; i < texts.Length; i++)

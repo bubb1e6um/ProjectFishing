@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5bfd04aaa95c9b4888b6f668e3f7815, type: 3}
   m_Name: FishCaught
   m_EditorClassIdentifier: Assembly-CSharp::Lochness.Events.GameEvent
-  description: 'PlayerFishCounter: a fish was taken off the hook (amount = number
-    of fish).'
+  description: 'PlayerFishCounter: a fish was taken off the hook and put in the bag
+    (amount = number of fish).'
   debugLog: 0

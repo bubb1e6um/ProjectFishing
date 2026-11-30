@@ -9,8 +9,8 @@ namespace Lochness.Quests
     [Serializable]
     public class QuestObjective
     {
-        [Tooltip("Objective text on the HUD, e.g. \"Поймать рыбу\". Progress \"x/y\" is appended when Required > 1 (or always, see Show Progress).")]
-        public string description = "Поймать рыбу";
+        [Tooltip("Objective text on the HUD, e.g. \"Catch fish\". Progress \"x/y\" is appended when Required > 1 (or always, see Show Progress).")]
+        public string description = "Catch fish";
 
         [Tooltip("Each raise of this event adds its amount to the progress. Empty = progress only from code / UnityEvents (QuestManager.AddProgress).")]
         public GameEvent progressEvent;
@@ -32,7 +32,7 @@ namespace Lochness.Quests
         [Tooltip("Unique id (for saves and lookups). Defaults to the asset name.")]
         [SerializeField] private string id;
         [Tooltip("Quest title on the HUD.")]
-        [SerializeField] private string title = "Новый квест";
+        [SerializeField] private string title = "New quest";
         [Tooltip("Longer description (journal, optional).")]
         [SerializeField, TextArea] private string description;
 

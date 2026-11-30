@@ -16,22 +16,17 @@ MonoBehaviour:
   blockPlayerInput: 0
   lines:
   - speaker: 
-    text: "\u0422\u0440\u0438 \u0440\u044B\u0431\u044B... \u0414\u043B\u044F \u043F\u0435\u0440\u0432\u043E\u0433\u043E
-      \u0443\u0442\u0440\u0430 \u0441\u043E\u0432\u0441\u0435\u043C \u043D\u0435\u043F\u043B\u043E\u0445\u043E."
+    text: Three fish... Not bad for the first morning.
     charactersPerSecond: 0
     holdTime: -1
     lineEvent: {fileID: 0}
   - speaker: 
-    text: "\u0422\u043E\u043B\u044C\u043A\u043E \u0432\u043E\u0434\u0430 \u0441\u0435\u0433\u043E\u0434\u043D\u044F
-      \u043A\u0430\u043A\u0430\u044F-\u0442\u043E \u0441\u043B\u0438\u0448\u043A\u043E\u043C
-      \u0442\u0438\u0445\u0430\u044F."
+    text: But the water is far too quiet today.
     charactersPerSecond: 0
     holdTime: -1
     lineEvent: {fileID: 0}
   - speaker: 
-    text: "\u0411\u0443\u0434\u0442\u043E \u043E\u0437\u0435\u0440\u043E \u0437\u0430\u0442\u0430\u0438\u043B\u043E
-      \u0434\u044B\u0445\u0430\u043D\u0438\u0435 \u0438 \u0447\u0435\u0433\u043E-\u0442\u043E
-      \u0436\u0434\u0451\u0442."
+    text: As if the lake is holding its breath, waiting for something.
     charactersPerSecond: 0
     holdTime: -1
     lineEvent: {fileID: 0}

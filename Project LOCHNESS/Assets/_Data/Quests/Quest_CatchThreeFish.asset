@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Quest_CatchThreeFish
   m_EditorClassIdentifier: Assembly-CSharp::Lochness.Quests.QuestDefinition
   id: catch_three_fish
-  title: "\u041F\u0435\u0440\u0432\u044B\u0439 \u0443\u043B\u043E\u0432"
-  description: "\u041F\u043E\u0439\u043C\u0430\u0439 \u0442\u0440\u0438 \u0440\u044B\u0431\u044B."
+  title: First Catch
+  description: Catch three fish and put them in the bag on the boat.
   objectives:
-  - description: "\u041F\u043E\u0439\u043C\u0430\u0442\u044C \u0440\u044B\u0431\u0443"
+  - description: Catch fish and put them in the bag
     progressEvent: {fileID: 11400000, guid: 44280a6ad43c026418aa6150e44e1758, type: 2}
     required: 3
     alwaysShowProgress: 1

@@ -31,7 +31,7 @@ namespace Lochness.Quests
         [SerializeField] private Color objectiveColor = Color.white;
         [SerializeField] private Color doneColor = new(0.6f, 0.9f, 0.6f, 1f);
         [Tooltip("Appended to the title of a completed quest.")]
-        [SerializeField] private string completedSuffix = " — выполнено";
+        [SerializeField] private string completedSuffix = " — done";
         [Tooltip("Seconds a completed quest stays on the HUD.")]
         [SerializeField, Min(0f)] private float completedShowTime = 4f;
 

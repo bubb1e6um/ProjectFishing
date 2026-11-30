@@ -36,7 +36,7 @@ namespace Lochness.EditorTools
             GameEvent fishCaught = LoadOrCreate<GameEvent>(FishCaughtEventPath, e =>
             {
                 var so = new SerializedObject(e);
-                so.FindProperty("description").stringValue = "PlayerFishCounter: a fish was taken off the hook (amount = number of fish).";
+                so.FindProperty("description").stringValue = "PlayerFishCounter: a fish was taken off the hook and put in the bag (amount = number of fish).";
                 so.ApplyModifiedPropertiesWithoutUndo();
             });
 
@@ -44,12 +44,12 @@ namespace Lochness.EditorTools
             {
                 var so = new SerializedObject(q);
                 so.FindProperty("id").stringValue = "catch_three_fish";
-                so.FindProperty("title").stringValue = "Первый улов";
-                so.FindProperty("description").stringValue = "Поймай три рыбы.";
+                so.FindProperty("title").stringValue = "First Catch";
+                so.FindProperty("description").stringValue = "Catch three fish and put them in the bag on the boat.";
                 SerializedProperty objectives = so.FindProperty("objectives");
                 objectives.arraySize = 1;
                 SerializedProperty o = objectives.GetArrayElementAtIndex(0);
-                o.FindPropertyRelative("description").stringValue = "Поймать рыбу";
+                o.FindPropertyRelative("description").stringValue = "Catch fish and put them in the bag";
                 o.FindPropertyRelative("progressEvent").objectReferenceValue = fishCaught;
                 o.FindPropertyRelative("required").intValue = 3;
                 o.FindPropertyRelative("alwaysShowProgress").boolValue = true;

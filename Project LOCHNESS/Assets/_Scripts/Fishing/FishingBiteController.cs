@@ -8,7 +8,8 @@ namespace Lochness.Fishing
     /// Bites and catching on top of <see cref="FishingRodController"/>:
     /// hook lands in water → random wait → fish takes the hook, "!" mark fades in over the strike window (LMB)
     /// → hook with the fish is reeled in smoothly
-    /// → E lowers the rod, the fish goes to the player's <see cref="PlayerFishCounter"/>, the rod comes back.
+    /// → looking at a <see cref="FishBag"/>, E lowers the rod, the fish goes into the bag and the player's
+    /// <see cref="PlayerFishCounter"/>, the rod comes back. With no bag in the scene E works anywhere.
     /// A missed window: the mark vanishes the moment it is fully opaque, the fish is gone, and a new wait starts
     /// with the hook left in the water.
     /// Runs in Update, i.e. before the rod's LateUpdate, so a strike press is consumed here first.
@@ -34,12 +35,23 @@ namespace Lochness.Fishing
         [Tooltip("Extra rotation of the fish relative to the hook (degrees).")]
         [SerializeField] private Vector3 fishLocalEuler = Vector3.zero;
 
+        [Header("Bag")]
+        [Tooltip("How far (m) from the eyes the player can reach a fish bag.")]
+        [SerializeField, Min(0.1f)] private float bagReach = 2.5f;
+        [Tooltip("Radius (m) of the aiming sphere cast, so a small bag is easy to hit.")]
+        [SerializeField, Min(0f)] private float bagAimRadius = 0.12f;
+
         [Header("References (found automatically if empty)")]
         [SerializeField] private BiteIndicatorUI indicator;
         [SerializeField] private PlayerFishCounter counter;
 
         private FishingRodController _rod;
         private PlayerInputReader _input;
+        private Transform _eye;
+        private int _aimMask;
+        private Collider _lastAimCollider;
+        private FishBag _lastAimBag;
+        private FishBag _targetBag;
         private GameObject _fish;
         private float _timer;
 
@@ -47,6 +59,8 @@ namespace Lochness.Fishing
         /// <summary>Seconds left in the current wait / strike window.</summary>
         public float TimeLeft => _timer;
         public bool HasFish => _fish != null;
+        /// <summary>The bag the player is looking at while holding a fish that can be put away (null otherwise).</summary>
+        public FishBag AimedBag { get; private set; }
 
         public event Action BiteStarted;
         public event Action FishEscaped;
@@ -57,6 +71,10 @@ namespace Lochness.Fishing
         {
             _rod = GetComponent<FishingRodController>();
             _input = GetComponentInParent<PlayerInputReader>();
+            PlayerLook look = GetComponentInParent<PlayerLook>();
+            _eye = look != null && look.CameraTarget != null ? look.CameraTarget : transform.parent;
+            // Aim through the player, the deck walls, the hook and the water.
+            _aimMask = ~LayerMask.GetMask("Player", "PlayerBlocker", "Hook", "Water", "Ignore Raycast");
             if (counter == null) counter = GetComponentInParent<PlayerFishCounter>();
             if (indicator == null) indicator = FindAnyObjectByType<BiteIndicatorUI>(FindObjectsInactive.Include);
             if (fishPrefab == null) Debug.LogWarning($"{nameof(FishingBiteController)}: fish prefab is not assigned.", this);
@@ -102,10 +120,16 @@ namespace Lochness.Fishing
                     break;
 
                 case Phase.FishOnHook:
+                {
                     // Only once the hook has been reeled all the way in.
-                    if (_input != null && _input.InteractPressed && _rod.IsEquipped
-                        && _rod.State == FishingRodController.RodState.Idle) StartTake();
+                    bool ready = _rod.IsEquipped && _rod.State == FishingRodController.RodState.Idle;
+                    bool anyBag = FishBag.All.Count > 0;
+                    AimedBag = ready && anyBag ? FindAimedBag() : null;
+                    // With bags in the scene the fish goes only into the bag being looked at.
+                    if (ready && _input != null && _input.InteractPressed && (AimedBag != null || !anyBag))
+                        StartTake(AimedBag);
                     break;
+                }
 
                 case Phase.Taking:
                     if (!_rod.IsVisible) FinishTake(); // fully lowered
@@ -192,8 +216,24 @@ namespace Lochness.Fishing
             _fish = null;
         }
 
-        private void StartTake()
+        private FishBag FindAimedBag()
         {
+            if (_eye == null) return null;
+            if (!Physics.SphereCast(_eye.position, bagAimRadius, _eye.forward, out RaycastHit hit, bagReach,
+                    _aimMask, QueryTriggerInteraction.Collide))
+                return null;
+            if (hit.collider != _lastAimCollider)
+            {
+                _lastAimCollider = hit.collider;
+                _lastAimBag = hit.collider.GetComponentInParent<FishBag>();
+            }
+            return _lastAimBag != null && _lastAimBag.isActiveAndEnabled ? _lastAimBag : null;
+        }
+
+        private void StartTake(FishBag bag)
+        {
+            _targetBag = bag;
+            AimedBag = null;
             CurrentPhase = Phase.Taking;
             _rod.ForceLowered = true;
         }
@@ -204,8 +244,10 @@ namespace Lochness.Fishing
             {
                 Destroy(_fish);
                 _fish = null;
+                if (_targetBag != null) _targetBag.Store(1);
                 if (counter != null) counter.Add(1);
             }
+            _targetBag = null;
             _rod.CastLocked = false;
             _rod.ForceLowered = false; // the rod comes back up on its own
             CurrentPhase = Phase.None;
