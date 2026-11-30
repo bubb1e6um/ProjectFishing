@@ -24,5 +24,5 @@ MonoBehaviour:
   startedEvent: {fileID: 0}
   completeDelay: 1.5
   completeCutsceneId: 
-  completedEvent: {fileID: 0}
+  completedEvent: {fileID: 11400000, guid: 2588ebecd728e49459b8b47a99dcaef2, type: 2}
   nextQuest: {fileID: 0}
