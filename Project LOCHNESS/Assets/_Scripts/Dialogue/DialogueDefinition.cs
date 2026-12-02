@@ -24,6 +24,9 @@ namespace Lochness.Dialogue
         [Tooltip("Raised when this line starts (start a cutscene, a quest, an animation mid-dialogue). Optional.")]
         public GameEvent lineEvent;
 
+        [Tooltip("Id of a DialogueCamera in the scene to show during this line. Empty = the player camera.")]
+        public string cameraId;
+
         public bool IsInnerVoice => string.IsNullOrWhiteSpace(speaker);
     }
 

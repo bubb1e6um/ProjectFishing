@@ -129,6 +129,7 @@ namespace Lochness.Dialogue
             _step = Step.Typing;
             _visible = 0;
 
+            DialogueCamera.Show(line.cameraId);
             if (ui != null) ui.ShowLine(line.IsInnerVoice ? null : line.speaker, text);
             LineStarted?.Invoke(_current, index);
             if (line.lineEvent != null) line.lineEvent.Raise();
@@ -194,6 +195,7 @@ namespace Lochness.Dialogue
             _current = null;
             _step = Step.Idle;
             ReleaseInput();
+            DialogueCamera.Show(null);
             if (ui != null) ui.Hide();
 
             if (debugLog) Debug.Log($"[Dialogue] end {finished.name}", this);

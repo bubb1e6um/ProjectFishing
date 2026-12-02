@@ -2152,7 +2152,7 @@ Camera:
   m_GameObject: {fileID: 1034102432}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 1
+  m_ClearFlags: 4
   m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
@@ -2207,6 +2207,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Lochness.Player.ViewModelCamera
   baseCamera: {fileID: 53278091}
+  playerCamera: {fileID: 1909337425}
+  viewModelLayer: ViewModel
 --- !u!114 &1034102435
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3646,6 +3648,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Lochness.Player.PlayerFishCounter
   count: 0
   fishCaughtEvent: {fileID: 11400000, guid: 44280a6ad43c026418aa6150e44e1758, type: 2}
+--- !u!1 &1860513884 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3221756158537354493, guid: 4273c682984269b4e9c9ae35e5dc412a, type: 3}
+  m_PrefabInstance: {fileID: 4722996557838347199}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1909337422
 GameObject:
   m_ObjectHideFlags: 0
@@ -4201,13 +4208,43 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3221756158537354493, guid: 4273c682984269b4e9c9ae35e5dc412a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4722996557838347203}
   m_SourcePrefab: {fileID: 100100000, guid: 4273c682984269b4e9c9ae35e5dc412a, type: 3}
 --- !u!4 &4722996557838347200 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 880545814512096491, guid: 4273c682984269b4e9c9ae35e5dc412a, type: 3}
   m_PrefabInstance: {fileID: 4722996557838347199}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4722996557838347202 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4689533879230415564, guid: 4273c682984269b4e9c9ae35e5dc412a, type: 3}
+  m_PrefabInstance: {fileID: 4722996557838347199}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1860513884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: effa1fb2b25414b478044b03a9f5f00f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Lochness.Fishing.FishingRodController
+--- !u!114 &4722996557838347203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1860513884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb0056fffec17b245855dda0e68e0e8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Lochness.Fishing.ViewModelHookLayer
+  rod: {fileID: 4722996557838347202}
+  eye: {fileID: 0}
+  maxDistance: 3
+  viewModelLayer: ViewModel
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

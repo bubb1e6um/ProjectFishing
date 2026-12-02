@@ -122,6 +122,7 @@ namespace Lochness.Fishing
         /// <summary>False once the rod has been fully lowered and switched off (seated, or <see cref="ForceLowered"/>).</summary>
         public bool IsVisible => _visible;
         public FishingHook Hook => hook;
+        public FishingLine Line => line;
 
         /// <summary>The cast hook has landed in water (not on ground) and is still there.</summary>
         public bool HookInWater => _state == RodState.HookLanded && _landedInWater && hook.InWater;
