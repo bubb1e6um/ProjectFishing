@@ -1,5 +1,4 @@
 # ===================== Unity =====================
-# Паттерны без ведущего "/", чтобы работали для Unity-проекта в подпапке (Project LOCHNESS/)
 
 **/[Ll]ibrary/
 **/[Tt]emp/
@@ -81,3 +80,7 @@ desktop.ini
 # ===================== Claude Code =====================
 .claude/
 CLAUDE.local.md
+
+# Unity crash-recovery scene backups
+**/[Aa]ssets/_Recovery/
+**/[Aa]ssets/_Recovery.meta

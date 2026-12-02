@@ -38,6 +38,8 @@ namespace Lochness.Quests
 
         [Tooltip("All objectives must be done to complete the quest. No objectives = completed only by QuestManager.CompleteQuest.")]
         [SerializeField] private List<QuestObjective> objectives = new();
+        [Tooltip("Hint shown just below the screen centre while the quest is active (ScreenHintUI), e.g. \"Press [1] to draw your weapon\". Empty = none.")]
+        [SerializeField] private string screenHint;
 
         [Header("On start")]
         [Tooltip("Cutscene id (Cutscene component in the scene) played when the quest starts. Empty = none.")]
@@ -59,6 +61,7 @@ namespace Lochness.Quests
         public string Title => title;
         public string Description => description;
         public IReadOnlyList<QuestObjective> Objectives => objectives;
+        public string ScreenHint => screenHint;
         public string StartCutsceneId => startCutsceneId;
         public GameEvent StartedEvent => startedEvent;
         public float CompleteDelay => completeDelay;

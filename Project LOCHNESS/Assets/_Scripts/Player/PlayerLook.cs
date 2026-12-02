@@ -1,3 +1,4 @@
+using Lochness.Fishing;
 using UnityEngine;
 
 namespace Lochness.Player
@@ -28,6 +29,12 @@ namespace Lochness.Player
         [SerializeField] private float minPitch = -80f;
         [SerializeField] private float maxPitch = 80f;
 
+        [Header("Recoil")]
+        [Tooltip("Spring frequency (Hz) of the camera recoil offset: higher = snappier kick and faster return.")]
+        [SerializeField, Min(0.1f)] private float recoilFrequency = 4f;
+        [Tooltip("Damping ratio of the recoil spring (1 = no overshoot on the way back).")]
+        [SerializeField, Min(0f)] private float recoilDamping = 1f;
+
         [Header("Cursor")]
         [SerializeField] private bool lockCursor = true;
 
@@ -35,6 +42,10 @@ namespace Lochness.Player
         private float _yaw;
         private float _pitch;
         private float _yawLimit = -1f; // < 0 = unlimited
+        // Recoil is an offset on top of the stored angles: it never changes where the player is aiming
+        // and springs back to zero by itself.
+        private SpringFloat _recoilPitch;
+        private SpringFloat _recoilYaw;
 
         public Transform CameraTarget => cameraTarget;
 
@@ -44,6 +55,8 @@ namespace Lochness.Player
         /// <summary>Yaw in degrees relative to the parent transform.</summary>
         public float Yaw => _yaw;
         public float Pitch => _pitch;
+        /// <summary>Current camera recoil offset (pitch, degrees; negative = up).</summary>
+        public float RecoilPitch => _recoilPitch.Value;
 
         private void Awake()
         {
@@ -74,7 +87,36 @@ namespace Lochness.Player
                 _pitch += invertY ? look.y : -look.y;
             }
 
+            StepRecoil(Time.deltaTime);
             Apply();
+        }
+
+        /// <summary>
+        /// Kicks the camera: it snaps up by about <paramref name="pitchUp"/> degrees (and sideways by
+        /// <paramref name="yaw"/>), then springs back. Doesn't change the stored aim.
+        /// </summary>
+        public void AddRecoil(float pitchUp, float yaw = 0f)
+        {
+            // Critically damped spring from rest with initial velocity v0 peaks at v0 / (ω·e).
+            float w = 2f * Mathf.PI * recoilFrequency;
+            _recoilPitch.Velocity -= pitchUp * w * (float)System.Math.E;
+            _recoilYaw.Velocity += yaw * w * (float)System.Math.E;
+        }
+
+        private void StepRecoil(float dt)
+        {
+            if (dt <= 0f) return;
+            if (_recoilPitch.Value == 0f && _recoilPitch.Velocity == 0f && _recoilYaw.Value == 0f && _recoilYaw.Velocity == 0f)
+                return;
+            int steps = Mathf.Max(1, Mathf.CeilToInt(dt * 120f));
+            float h = dt / steps;
+            for (int i = 0; i < steps; i++)
+            {
+                _recoilPitch.Step(0f, recoilFrequency, recoilDamping, h);
+                _recoilYaw.Step(0f, recoilFrequency, recoilDamping, h);
+            }
+            if (Mathf.Abs(_recoilPitch.Value) < 1e-4f && Mathf.Abs(_recoilPitch.Velocity) < 1e-3f) _recoilPitch.Reset(0f);
+            if (Mathf.Abs(_recoilYaw.Value) < 1e-4f && Mathf.Abs(_recoilYaw.Velocity) < 1e-3f) _recoilYaw.Reset(0f);
         }
 
         /// <summary>Sets yaw (relative to parent) and pitch directly. Limits are applied.</summary>
@@ -106,7 +148,7 @@ namespace Lochness.Player
 
             transform.localRotation = Quaternion.Euler(0f, _yaw, 0f);
             if (cameraTarget != null)
-                cameraTarget.localRotation = Quaternion.Euler(_pitch, 0f, 0f);
+                cameraTarget.localRotation = Quaternion.Euler(Mathf.Clamp(_pitch + _recoilPitch.Value, -89f, 89f), _recoilYaw.Value, 0f);
         }
 
         private void OnApplicationFocus(bool hasFocus)

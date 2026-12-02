@@ -31,4 +31,4 @@ MonoBehaviour:
     holdTime: -1
     lineEvent: {fileID: 0}
   startedEvent: {fileID: 0}
-  finishedEvent: {fileID: 0}
+  finishedEvent: {fileID: 11400000, guid: cb7b4fadcfe278347a27153ea76eed2e, type: 2}

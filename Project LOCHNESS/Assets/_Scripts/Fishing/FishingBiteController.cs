@@ -74,7 +74,7 @@ namespace Lochness.Fishing
             PlayerLook look = GetComponentInParent<PlayerLook>();
             _eye = look != null && look.CameraTarget != null ? look.CameraTarget : transform.parent;
             // Aim through the player, the deck walls, the hook and the water.
-            _aimMask = ~LayerMask.GetMask("Player", "PlayerBlocker", "Hook", "Water", "Ignore Raycast");
+            _aimMask = ~LayerMask.GetMask("Player", "PlayerBlocker", "Hook", "Water", "Ignore Raycast", "ViewModel");
             if (counter == null) counter = GetComponentInParent<PlayerFishCounter>();
             if (indicator == null) indicator = FindAnyObjectByType<BiteIndicatorUI>(FindObjectsInactive.Include);
             if (fishPrefab == null) Debug.LogWarning($"{nameof(FishingBiteController)}: fish prefab is not assigned.", this);

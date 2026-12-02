@@ -135,6 +135,12 @@ namespace Lochness.Fishing
         /// <summary>While true the rod is lowered out of view like when seated (the hook is reeled in first).</summary>
         public bool ForceLowered { get; set; }
 
+        /// <summary>
+        /// While true the rod is put away because something else is in the player's hands (the revolver).
+        /// Separate from <see cref="ForceLowered"/>, which the bite controller owns.
+        /// </summary>
+        public bool Stowed { get; set; }
+
         /// <summary>Raised whenever <see cref="State"/> changes (new state).</summary>
         public event Action<RodState> StateChanged;
         /// <summary>Raised when the rod is switched off after lowering (false) or shown again (true).</summary>
@@ -201,7 +207,7 @@ namespace Lochness.Fishing
             float dt = Time.deltaTime;
             if (dt <= 0f) return;
 
-            bool wantVisible = (_seat == null || _seat.CurrentSeat == null) && !ForceLowered;
+            bool wantVisible = (_seat == null || _seat.CurrentSeat == null) && !ForceLowered && !Stowed;
             if (!wantVisible && State != RodState.Idle) ReturnHook();
             UpdateEquip(wantVisible, dt);
             if (!_visible) return; // fully hidden: no simulation cost at all

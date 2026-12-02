@@ -22,6 +22,7 @@ namespace Lochness.Player
         private InputAction _interact;
         private InputAction _rowLeft;
         private InputAction _rowRight;
+        private InputAction _equipWeapon;
 
         public Vector2 Move => _move != null ? _move.ReadValue<Vector2>() : Vector2.zero;
         public Vector2 Look => _look != null ? _look.ReadValue<Vector2>() : Vector2.zero;
@@ -38,6 +39,8 @@ namespace Lochness.Player
         public bool RowLeftHeld => _rowLeft != null && _rowLeft.IsPressed();
         /// <summary>D / right trigger held: row with the right oar (only used while seated).</summary>
         public bool RowRightHeld => _rowRight != null && _rowRight.IsPressed();
+        /// <summary>1 / gamepad D-pad up pressed this frame: draw or put away the weapon.</summary>
+        public bool EquipWeaponPressed => _equipWeapon != null && _equipWeapon.WasPressedThisFrame();
 
         /// <summary>True when the last look input came from a mouse (delta in pixels, not per-second).</summary>
         public bool LookIsMouse => _look?.activeControl?.device is Mouse;
@@ -61,6 +64,7 @@ namespace Lochness.Player
             _interact = map.FindAction("Interact", false);
             _rowLeft = map.FindAction("RowLeft", false);
             _rowRight = map.FindAction("RowRight", false);
+            _equipWeapon = map.FindAction("EquipWeapon", false);
             if (_sit == null)
                 Debug.LogWarning($"{nameof(PlayerInputReader)}: action 'Sit' not found in '{actionMapName}'.", this);
         }
