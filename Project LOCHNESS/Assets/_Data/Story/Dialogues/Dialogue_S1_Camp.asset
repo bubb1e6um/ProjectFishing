@@ -1,0 +1,145 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59a126c29823b434c9f31b8869d07843, type: 3}
+  m_Name: Dialogue_S1_Camp
+  m_EditorClassIdentifier: Assembly-CSharp::Lochness.Dialogue.DialogueDefinition
+  charactersPerSecond: 0
+  blockPlayerInput: 0
+  keepCameraAtEnd: 1
+  lines:
+  - speaker: Hiker
+    text: '...and then he says: "That''s not a log, mate, that''s my canoe!"'
+    charactersPerSecond: 0
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: 
+  - speaker: Camper
+    text: Hahaha! No way!
+    charactersPerSecond: 0
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: 
+  - speaker: Student
+    text: Who took the last marshmallow? Come on...
+    charactersPerSecond: 0
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: 
+  - speaker: Old Man
+    text: Zzz... hrrr... zzz...
+    charactersPerSecond: 12
+    holdTime: 1.2
+    lineEvent: {fileID: 0}
+    cameraId: Cam_OldMan
+  - speaker: Old Man
+    text: '*cough* *cough* Khm...'
+    charactersPerSecond: 20
+    holdTime: 0.8
+    lineEvent: {fileID: 0}
+    cameraId: Cam_OldMan
+  - speaker: Old Man
+    text: Who wants to hear a story about the monstrosity of Loch Ness lake?
+    charactersPerSecond: 0
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: Cam_OldMan
+  - speaker: Everybody
+    text: ...
+    charactersPerSecond: 6
+    holdTime: 2
+    lineEvent: {fileID: 0}
+    cameraId: Cam_Wide
+  - speaker: Old Man
+    text: Anyway... Once upon a time in these mountains lived a man. His name was
+      Arthur Wayne, and he was a fisherman on this lake.
+    charactersPerSecond: 26
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: Cam_OldMan
+  - speaker: Old Man
+    text: He wasn't a fisherman for long. He moved here from Dundee a few weeks before.
+    charactersPerSecond: 26
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: Cam_OldMan
+  - speaker: Old Man
+    text: He came here to retire in peace, but fate treated him unfairly.
+    charactersPerSecond: 26
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: Cam_OldMan
+  - speaker: Boy in Cap
+    text: Oh, come on! That is obviously another spooky tall tale to scare tourists
+      like us, isn't it?
+    charactersPerSecond: 0
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: Cam_Boy
+  - speaker: Old Man
+    text: It is interesting... Because Arthur Wayne was saying exactly this when
+      I tried to warn him.
+    charactersPerSecond: 26
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: Cam_OldMan
+  - speaker: Boy in Cap
+    text: Haha, you must be joking...
+    charactersPerSecond: 0
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: Cam_Boy
+  - speaker: Old Man
+    text: OK. I will tell you a story, and then everybody can decide what was true
+      for them.
+    charactersPerSecond: 26
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: Cam_OldMan
+  - speaker: Old Man
+    text: Arthur Wayne heard a story about the guardian of the lake. But he never
+      took it too seriously...
+    charactersPerSecond: 26
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: Cam_OldMan
+  - speaker: Girl
+    text: Did it eat him?
+    charactersPerSecond: 0
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: Cam_Girl
+  - speaker: Old Man
+    text: Huh... What?
+    charactersPerSecond: 0
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: Cam_OldMan
+  - speaker: Girl
+    text: The monster. Did it eat him?
+    charactersPerSecond: 0
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: Cam_Girl
+  - speaker: Old Man
+    text: What the f... is wrong with kids nowadays.
+    charactersPerSecond: 0
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: Cam_OldMan
+  - speaker: Old Man
+    text: Listen, girl... One day he woke up in his old shack and...
+    charactersPerSecond: 18
+    holdTime: 2.5
+    lineEvent: {fileID: 0}
+    cameraId: Cam_OldMan
+  startedEvent: {fileID: 0}
+  finishedEvent: {fileID: 11400000, guid: 7f143437e3fa4444a9cc4e6c8a3a3b22, type: 2}

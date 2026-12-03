@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59a126c29823b434c9f31b8869d07843, type: 3}
+  m_Name: Dialogue_S2_News
+  m_EditorClassIdentifier: Assembly-CSharp::Lochness.Dialogue.DialogueDefinition
+  charactersPerSecond: 0
+  blockPlayerInput: 0
+  keepCameraAtEnd: 0
+  lines:
+  - speaker: TV
+    text: ...and now to local news. A young couple of tourists has gone missing near
+      Loch Ness.
+    charactersPerSecond: 0
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: 
+  - speaker: TV
+    text: Their tent was found on the northern shore. Police ask anyone who saw them
+      to come forward.
+    charactersPerSecond: 0
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: 
+  - speaker: Arthur
+    text: Fucking tourists...
+    charactersPerSecond: 16
+    holdTime: 1.5
+    lineEvent: {fileID: 0}
+    cameraId: 
+  startedEvent: {fileID: 0}
+  finishedEvent: {fileID: 11400000, guid: 89e4b27e6f382bd47957d8c3d2a00641, type: 2}

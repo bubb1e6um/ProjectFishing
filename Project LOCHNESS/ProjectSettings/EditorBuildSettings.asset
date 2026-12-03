@@ -6,6 +6,18 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Story/Scene1_Camp.unity
+    guid: a9ae4dafa73c47341b3e733759d6884c
+  - enabled: 1
+    path: Assets/Scenes/Story/Scene2_Shack.unity
+    guid: 666dfba43a0f2984c881a09648a3463e
+  - enabled: 1
+    path: Assets/Scenes/Story/Scene3_Boat.unity
+    guid: 1e9091f27509f66458f421f797f8e209
+  - enabled: 1
+    path: Assets/Scenes/Story/Scene4_CampEnding.unity
+    guid: 5abe04d8e113b6846954f52890250bd7
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:

@@ -1,4 +1,5 @@
 using System;
+using Lochness.Events;
 using Lochness.Player;
 using UnityEngine;
 
@@ -41,6 +42,10 @@ namespace Lochness.Fishing
         [Tooltip("Radius (m) of the aiming sphere cast, so a small bag is easy to hit.")]
         [SerializeField, Min(0f)] private float bagAimRadius = 0.12f;
 
+        [Header("Events (optional)")]
+        [Tooltip("Raised when a catch is hooked (successful strike). Drives remarks on each catch.")]
+        [SerializeField] private GameEvent hookedEvent;
+
         [Header("References (found automatically if empty)")]
         [SerializeField] private BiteIndicatorUI indicator;
         [SerializeField] private PlayerFishCounter counter;
@@ -54,6 +59,9 @@ namespace Lochness.Fishing
         private FishBag _targetBag;
         private GameObject _fish;
         private float _timer;
+        private GameObject _catchOverride;
+        private float _overrideBiteDelay = -1f;
+        private bool _onHookIsOverride;
 
         public Phase CurrentPhase { get; private set; } = Phase.None;
         /// <summary>Seconds left in the current wait / strike window.</summary>
@@ -61,6 +69,25 @@ namespace Lochness.Fishing
         public bool HasFish => _fish != null;
         /// <summary>The bag the player is looking at while holding a fish that can be put away (null otherwise).</summary>
         public FishBag AimedBag { get; private set; }
+        /// <summary>What is on the hook now came from <see cref="SetCatchOverride"/>, not the fish prefab.</summary>
+        public bool HasCatchOverrideOnHook => _fish != null && _onHookIsOverride;
+
+        /// <summary>
+        /// Next bites bring <paramref name="prefab"/> instead of a fish (until <see cref="ClearCatchOverride"/>).
+        /// <paramref name="biteDelay"/> ≥ 0 replaces the random wait for those bites.
+        /// </summary>
+        public void SetCatchOverride(GameObject prefab, float biteDelay = -1f)
+        {
+            _catchOverride = prefab;
+            _overrideBiteDelay = biteDelay;
+            if (CurrentPhase == Phase.Waiting && biteDelay >= 0f) _timer = Mathf.Min(_timer, biteDelay);
+        }
+
+        public void ClearCatchOverride()
+        {
+            _catchOverride = null;
+            _overrideBiteDelay = -1f;
+        }
 
         public event Action BiteStarted;
         public event Action FishEscaped;
@@ -168,7 +195,7 @@ namespace Lochness.Fishing
         {
             float min = Mathf.Min(minBiteDelay, maxBiteDelay);
             float max = Mathf.Max(minBiteDelay, maxBiteDelay);
-            _timer = UnityEngine.Random.Range(min, max);
+            _timer = _catchOverride != null && _overrideBiteDelay >= 0f ? _overrideBiteDelay : UnityEngine.Random.Range(min, max);
             CurrentPhase = Phase.Waiting;
         }
 
@@ -198,13 +225,16 @@ namespace Lochness.Fishing
             _rod.CastLocked = true;
             _rod.ReelIn(); // smooth: the fish is lifted out of the water to the rod tip
             FishHooked?.Invoke();
+            if (hookedEvent != null) hookedEvent.Raise();
         }
 
         private void SpawnFish()
         {
-            if (fishPrefab == null) return;
+            GameObject prefab = _catchOverride != null ? _catchOverride : fishPrefab;
+            if (prefab == null) return;
+            _onHookIsOverride = _catchOverride != null;
             Transform hook = _rod.Hook.transform;
-            _fish = Instantiate(fishPrefab, hook);
+            _fish = Instantiate(prefab, hook);
             _fish.transform.SetLocalPositionAndRotation(fishLocalPosition, Quaternion.Euler(fishLocalEuler));
             _fish.SetActive(_rod.IsVisible);
         }

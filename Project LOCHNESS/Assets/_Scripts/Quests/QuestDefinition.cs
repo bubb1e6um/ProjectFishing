@@ -20,6 +20,9 @@ namespace Lochness.Quests
 
         [Tooltip("Show \"x/y\" after the text even when Required is 1.")]
         public bool alwaysShowProgress;
+
+        [Tooltip("Never show \"x/y\": the player doesn't know how many are needed. Overrides Always Show Progress.")]
+        public bool hideProgress;
     }
 
     /// <summary>

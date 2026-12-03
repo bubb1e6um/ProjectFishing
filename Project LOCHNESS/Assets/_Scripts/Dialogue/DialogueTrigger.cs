@@ -5,7 +5,7 @@ namespace Lochness.Dialogue
 {
     /// <summary>
     /// Starts a dialogue when a <see cref="GameEvent"/> is raised (quest completed, fish caught, cutscene over...),
-    /// or from a UnityEvent via <see cref="Play"/>.
+    /// at scene start (<see cref="playOnStart"/>), or from a UnityEvent via <see cref="Play"/>.
     /// </summary>
     public class DialogueTrigger : MonoBehaviour
     {
@@ -13,7 +13,9 @@ namespace Lochness.Dialogue
         [SerializeField] private DialogueDefinition dialogue;
         [Tooltip("Play the dialogue when this event is raised. Empty = only via Play().")]
         [SerializeField] private GameEvent triggerEvent;
-        [Tooltip("Seconds between the event and the dialogue.")]
+        [Tooltip("Also play when the scene starts (after Delay).")]
+        [SerializeField] private bool playOnStart;
+        [Tooltip("Seconds between the event (or the scene start) and the dialogue.")]
         [SerializeField, Min(0f)] private float delay;
         [Tooltip("Play only the first time.")]
         [SerializeField] private bool playOnce = true;
@@ -31,6 +33,11 @@ namespace Lochness.Dialogue
         {
             if (triggerEvent != null) triggerEvent.Raised -= OnEvent;
             CancelInvoke(nameof(Play));
+        }
+
+        private void Start()
+        {
+            if (playOnStart) OnEvent(0);
         }
 
         private void OnEvent(int _)

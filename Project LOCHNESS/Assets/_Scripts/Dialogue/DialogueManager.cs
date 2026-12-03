@@ -195,7 +195,7 @@ namespace Lochness.Dialogue
             _current = null;
             _step = Step.Idle;
             ReleaseInput();
-            DialogueCamera.Show(null);
+            if (!finished.KeepCameraAtEnd) DialogueCamera.Show(null);
             if (ui != null) ui.Hide();
 
             if (debugLog) Debug.Log($"[Dialogue] end {finished.name}", this);

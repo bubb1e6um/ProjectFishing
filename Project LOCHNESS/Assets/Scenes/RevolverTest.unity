@@ -2634,6 +2634,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Lochness.Dialogue.DialogueTrigger
   dialogue: {fileID: 11400000, guid: 4b56200401176eb4eae8199a5cccb3b6, type: 2}
   triggerEvent: {fileID: 11400000, guid: 2588ebecd728e49459b8b47a99dcaef2, type: 2}
+  playOnStart: 0
   delay: 0.3
   playOnce: 1
   interrupt: 0
@@ -2684,6 +2685,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Lochness.Dialogue.DialogueTrigger
   dialogue: {fileID: 11400000, guid: 4642ecf74cf89604fa31cfeedef7f7a9, type: 2}
   triggerEvent: {fileID: 11400000, guid: 7d18f1d2b72ed9b41be92d3b3b808070, type: 2}
+  playOnStart: 0
   delay: 0.1
   playOnce: 1
   interrupt: 1

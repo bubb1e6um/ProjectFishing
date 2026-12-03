@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59a126c29823b434c9f31b8869d07843, type: 3}
+  m_Name: Dialogue_S4_CampEnding
+  m_EditorClassIdentifier: Assembly-CSharp::Lochness.Dialogue.DialogueDefinition
+  charactersPerSecond: 0
+  blockPlayerInput: 0
+  keepCameraAtEnd: 1
+  lines:
+  - speaker: Old Man
+    text: AAAAAHHHHHH!!!
+    charactersPerSecond: 65
+    holdTime: 1.2
+    lineEvent: {fileID: 0}
+    cameraId: Cam_OldMan
+  - speaker: Boy in Cap
+    text: Oh hell, this man is nuts!
+    charactersPerSecond: 50
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: Cam_Boy
+  - speaker: Girl
+    text: Shut up, sucker. Mr. Guide, what happened to Arthur?
+    charactersPerSecond: 38
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: Cam_Girl
+  - speaker: Old Man
+    text: Nobody has seen him ever again.
+    charactersPerSecond: 22
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: Cam_OldMan
+  - speaker: Old Man
+    text: But I don't lose hope of finding him in these mountains.
+    charactersPerSecond: 22
+    holdTime: -1
+    lineEvent: {fileID: 0}
+    cameraId: Cam_OldMan
+  - speaker: Girl
+    text: But why?
+    charactersPerSecond: 0
+    holdTime: 1.5
+    lineEvent: {fileID: 0}
+    cameraId: Cam_Girl
+  - speaker: Old Man
+    text: Because... he...
+    charactersPerSecond: 12
+    holdTime: 1.2
+    lineEvent: {fileID: 0}
+    cameraId: Cam_OldMan
+  - speaker: Old Man
+    text: ...he was my brother.
+    charactersPerSecond: 12
+    holdTime: 2.5
+    lineEvent: {fileID: 0}
+    cameraId: Cam_OldMan
+  startedEvent: {fileID: 0}
+  finishedEvent: {fileID: 11400000, guid: 97884c4831d36784a88bda9b6e28722b, type: 2}

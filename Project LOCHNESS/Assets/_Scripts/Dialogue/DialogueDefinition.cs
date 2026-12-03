@@ -41,6 +41,9 @@ namespace Lochness.Dialogue
         [SerializeField, Min(0f)] private float charactersPerSecond;
         [Tooltip("Disable the player's controls while the dialogue plays.")]
         [SerializeField] private bool blockPlayerInput;
+        [Tooltip("Stay on the last line's dialogue camera when the dialogue ends (e.g. the scene fades out on that shot). " +
+                 "Off = go back to the player camera.")]
+        [SerializeField] private bool keepCameraAtEnd;
 
         [SerializeField] private List<DialogueLine> lines = new();
 
@@ -52,6 +55,7 @@ namespace Lochness.Dialogue
 
         public float CharactersPerSecond => charactersPerSecond;
         public bool BlockPlayerInput => blockPlayerInput;
+        public bool KeepCameraAtEnd => keepCameraAtEnd;
         public IReadOnlyList<DialogueLine> Lines => lines;
         public GameEvent StartedEvent => startedEvent;
         public GameEvent FinishedEvent => finishedEvent;

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59a126c29823b434c9f31b8869d07843, type: 3}
+  m_Name: Dialogue_S3_Shadow
+  m_EditorClassIdentifier: Assembly-CSharp::Lochness.Dialogue.DialogueDefinition
+  charactersPerSecond: 50
+  blockPlayerInput: 0
+  keepCameraAtEnd: 0
+  lines:
+  - speaker: Arthur
+    text: Hey... Mr. Fish..?
+    charactersPerSecond: 0
+    holdTime: 1.2
+    lineEvent: {fileID: 0}
+    cameraId: 
+  - speaker: Arthur
+    text: Is anyone here?
+    charactersPerSecond: 0
+    holdTime: 1.2
+    lineEvent: {fileID: 0}
+    cameraId: 
+  - speaker: Arthur
+    text: I have a gun! Don't mess with me, n***a!
+    charactersPerSecond: 65
+    holdTime: 1.2
+    lineEvent: {fileID: 0}
+    cameraId: 
+  startedEvent: {fileID: 0}
+  finishedEvent: {fileID: 11400000, guid: ad74937ce701d8a40b7e2c65a45dca57, type: 2}

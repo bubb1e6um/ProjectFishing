@@ -158,7 +158,7 @@ namespace Lochness.Quests
                     bool done = q.IsCompleted || q.IsObjectiveDone(o);
                     _sb.Append("\n<color=#").Append(done ? _doneHex : _objectiveHex).Append('>')
                        .Append(obj.description);
-                    if (obj.required > 1 || obj.alwaysShowProgress)
+                    if (!obj.hideProgress && (obj.required > 1 || obj.alwaysShowProgress))
                         _sb.Append("  ").Append(q.GetProgress(o)).Append('/').Append(obj.required);
                     _sb.Append("</color>");
                 }
