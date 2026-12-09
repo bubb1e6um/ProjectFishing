@@ -289,7 +289,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -632,6 +632,10 @@ MonoBehaviour:
   inWaterDip: 28
   liftedDip: 12
   dipBlend: 0.12
+  restDip: 45
+  restSweep: 0
+  restFrequency: 1.1
+  restDamping: 0.6
   outboardLength: 1.6
   inboardLength: 0.55
 --- !u!4 &391568280
@@ -1172,6 +1176,10 @@ MonoBehaviour:
   inWaterDip: 28
   liftedDip: 12
   dipBlend: 0.12
+  restDip: 45
+  restSweep: 0
+  restFrequency: 1.1
+  restDamping: 0.6
   outboardLength: 1.6
   inboardLength: 0.55
 --- !u!4 &845130543
@@ -1349,6 +1357,55 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.1, y: 2.1, z: 0.9139411}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1306157641
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1306157643}
+  - component: {fileID: 1306157642}
+  m_Layer: 0
+  m_Name: Global Volume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1306157642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1306157641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: 02d966862de14bd4c869fd58f70506c4, type: 2}
+--- !u!4 &1306157643
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1306157641}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -53.26679, y: -0.2688079, z: 319.939}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1327853939
 GameObject:
   m_ObjectHideFlags: 0
@@ -1844,6 +1901,8 @@ MonoBehaviour:
   invertY: 0
   minPitch: -80
   maxPitch: 80
+  recoilFrequency: 4
+  recoilDamping: 1
   lockCursor: 1
 --- !u!114 &1852403165
 MonoBehaviour:
@@ -1928,6 +1987,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Lochness.Player.PlayerFishCounter
   count: 0
+  fishCaughtEvent: {fileID: 0}
 --- !u!1 &1909337422
 GameObject:
   m_ObjectHideFlags: 0
@@ -2327,3 +2387,4 @@ SceneRoots:
   - {fileID: 1909337426}
   - {fileID: 1327853942}
   - {fileID: 458126989}
+  - {fileID: 1306157643}
