@@ -162,7 +162,8 @@ namespace Lochness.Dialogue
             }
         }
 
-        private static bool ClickPressed() => Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+        private static bool ClickPressed() =>
+            !Lochness.UI.PauseMenu.SwallowsClicks && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
 
         private void SetVisible(int count, bool endTyping)
         {

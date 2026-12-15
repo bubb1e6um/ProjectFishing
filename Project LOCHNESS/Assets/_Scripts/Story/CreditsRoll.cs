@@ -65,7 +65,7 @@ namespace Lochness.Story
 
         private IEnumerator Roll()
         {
-            yield return new WaitForSecondsRealtime(delay);
+            yield return new WaitForSeconds(delay);
             PlayerInputReader input = FindAnyObjectByType<PlayerInputReader>();
             if (input != null) input.AddInputBlocker();
             if (DialogueManager.Instance != null) DialogueManager.Instance.StopAll();
@@ -73,7 +73,7 @@ namespace Lochness.Story
             bool black = false;
             ScreenFader.Instance.FadeOut(fadeOut, () => black = true);
             while (!black) yield return null;
-            yield return new WaitForSecondsRealtime(blackBefore);
+            yield return new WaitForSeconds(blackBefore);
 
             IsRolling = true;
             for (int i = 0; i < frames.Length; i++)
@@ -81,16 +81,16 @@ namespace Lochness.Story
                 CanvasGroup g = frames[i].group;
                 if (g == null) continue;
                 yield return Fade(g, 0f, 1f);
-                yield return new WaitForSecondsRealtime(frames[i].hold);
+                yield return new WaitForSeconds(frames[i].hold);
                 yield return Fade(g, 1f, 0f);
-                if (i < frames.Length - 1) yield return new WaitForSecondsRealtime(blackBetween);
+                if (i < frames.Length - 1) yield return new WaitForSeconds(blackBetween);
             }
             IsRolling = false;
         }
 
         private IEnumerator Fade(CanvasGroup g, float from, float to)
         {
-            for (float t = 0f; t < frameFade; t += Time.unscaledDeltaTime)
+            for (float t = 0f; t < frameFade; t += Time.deltaTime)
             {
                 float a = t / frameFade;
                 Show(g, Mathf.Lerp(from, to, a * a * (3f - 2f * a)));

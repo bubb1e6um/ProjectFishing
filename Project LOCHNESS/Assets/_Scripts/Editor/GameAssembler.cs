@@ -1094,11 +1094,13 @@ namespace Lochness.EditorTools
 
         private static void SetBuildScenes()
         {
-            var list = new List<EditorBuildSettingsScene>();
+            // The main menu stays first (the built game starts there), then the game scenes, the rest off.
+            var list = new List<EditorBuildSettingsScene> { new(MenuSetupTool.MainMenuScenePath, true) };
             foreach (string n in new[] { Scene1, Scene2, Scene3, Scene4 })
                 list.Add(new EditorBuildSettingsScene($"{GameFolder}/{n}.unity", true));
             foreach (EditorBuildSettingsScene s in EditorBuildSettings.scenes)
-                if (!s.path.StartsWith(GameFolder + "/")) list.Add(new EditorBuildSettingsScene(s.path, false));
+                if (!s.path.StartsWith(GameFolder + "/") && s.path != MenuSetupTool.MainMenuScenePath)
+                    list.Add(new EditorBuildSettingsScene(s.path, false));
             EditorBuildSettings.scenes = list.ToArray();
         }
 

@@ -1,4 +1,5 @@
 using System;
+using Lochness.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,7 +8,8 @@ namespace Lochness.Story
     /// <summary>
     /// Full-screen black overlay that survives scene loads (DontDestroyOnLoad), so a fade-out in one scene and
     /// the fade-in in the next one are one continuous black screen. Created on first use (<see cref="Instance"/>).
-    /// Also fades <see cref="AudioListener.volume"/> with the picture. Runs on unscaled time; Update only while fading.
+    /// Also fades <see cref="AudioListener.volume"/> (times the volume setting) with the picture. Runs on unscaled time but
+    /// holds while the pause menu is open; Update only while fading.
     /// Normally black; <see cref="Flash"/> covers the screen with another colour (back to black once it is clear again).
     /// </summary>
     [DisallowMultipleComponent]
@@ -38,6 +40,9 @@ namespace Lochness.Story
 
         /// <summary>0 = clear, 1 = black.</summary>
         public float Alpha => _alpha;
+
+        /// <summary>How much sound the fade lets through: 1 - alpha (1 if there is no fader yet).</summary>
+        public static float AudioFactor => _instance != null ? 1f - _instance._alpha : 1f;
         public bool IsFading => enabled;
 
         private static void Create()
@@ -66,7 +71,7 @@ namespace Lochness.Story
         private void OnDestroy()
         {
             if (_instance == this) _instance = null;
-            AudioListener.volume = 1f; // don't leave the sound muted (e.g. Play Mode stopped while black)
+            AudioListener.volume = GameSettings.Volume; // don't leave the sound muted (e.g. Play Mode stopped while black)
         }
 
         /// <summary>Black at once (e.g. a scene opened directly in the editor, before its fade-in).</summary>
@@ -109,6 +114,7 @@ namespace Lochness.Story
 
         private void Update()
         {
+            if (PauseMenu.IsPaused) return; // the fade waits for the game
             _t += Time.unscaledDeltaTime;
             float u = Mathf.Clamp01(_t / _duration);
             u = u * u * (3f - 2f * u); // smoothstep: soft at both ends
@@ -139,7 +145,7 @@ namespace Lochness.Story
             if (alpha <= 0f) _color = Color.black;
             _image.color = new Color(_color.r, _color.g, _color.b, alpha);
             _image.enabled = alpha > 0.001f;
-            AudioListener.volume = 1f - alpha;
+            AudioListener.volume = GameSettings.Volume * (1f - alpha);
         }
     }
 }

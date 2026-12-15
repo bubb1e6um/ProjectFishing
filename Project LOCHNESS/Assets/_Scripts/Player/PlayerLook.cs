@@ -1,4 +1,5 @@
 using Lochness.Fishing;
+using Lochness.UI;
 using UnityEngine;
 
 namespace Lochness.Player
@@ -49,6 +50,9 @@ namespace Lochness.Player
 
         public Transform CameraTarget => cameraTarget;
 
+        /// <summary>This component keeps the cursor locked while it is enabled (the pause menu re-locks it on resume).</summary>
+        public bool WantsCursorLocked => lockCursor && isActiveAndEnabled;
+
         /// <summary>When false, look input is ignored (e.g. while a camera transition is playing).</summary>
         public bool InputEnabled { get; set; } = true;
 
@@ -68,7 +72,7 @@ namespace Lochness.Player
 
         private void OnEnable()
         {
-            if (lockCursor) SetCursorLocked(true);
+            if (lockCursor && !PauseMenu.IsPaused) SetCursorLocked(true);
         }
 
         private void OnDisable() => SetCursorLocked(false);
@@ -82,6 +86,7 @@ namespace Lochness.Player
                 Vector2 look = _input.Look;
                 // Mouse delta is already per-frame; stick input is a rate and needs deltaTime.
                 look *= _input.LookIsMouse ? mouseSensitivity : gamepadSensitivity * Time.deltaTime;
+                look *= GameSettings.MouseSensitivity; // player setting from the menu
 
                 _yaw += look.x;
                 _pitch += invertY ? look.y : -look.y;
@@ -153,7 +158,7 @@ namespace Lochness.Player
 
         private void OnApplicationFocus(bool hasFocus)
         {
-            if (hasFocus && lockCursor && enabled) SetCursorLocked(true);
+            if (hasFocus && lockCursor && enabled && !PauseMenu.IsPaused) SetCursorLocked(true);
         }
 
         private static void SetCursorLocked(bool locked)
