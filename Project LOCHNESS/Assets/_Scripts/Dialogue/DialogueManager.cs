@@ -2,11 +2,13 @@ using System;
 using System.Collections.Generic;
 using Lochness.Player;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Lochness.Dialogue
 {
     /// <summary>
     /// Plays dialogues line by line: types the line at the set speed, holds it, goes to the next one.
+    /// Once a line is fully typed, LMB skips the rest of its hold (no waiting).
     /// Dialogues requested while one is playing wait in a queue. Display is done by <see cref="DialogueUI"/>.
     /// One per scene, reachable as <see cref="Instance"/>.
     /// </summary>
@@ -24,6 +26,8 @@ namespace Lochness.Dialogue
         [SerializeField, Min(0f)] private float gapBetweenLines = 0.15f;
         [Tooltip("Found automatically if empty.")]
         [SerializeField] private DialogueUI ui;
+        [Tooltip("LMB goes to the next line as soon as the current one is fully typed.")]
+        [SerializeField] private bool clickToContinue = true;
         [Tooltip("Log dialogue start / end.")]
         [SerializeField] private bool debugLog = true;
 
@@ -149,7 +153,7 @@ namespace Lochness.Dialogue
                     break;
                 case Step.Holding:
                     _timer -= dt;
-                    if (_timer <= 0f) NextLine();
+                    if (_timer <= 0f || (clickToContinue && ClickPressed())) NextLine();
                     break;
                 case Step.Gap:
                     _timer -= dt;
@@ -157,6 +161,8 @@ namespace Lochness.Dialogue
                     break;
             }
         }
+
+        private static bool ClickPressed() => Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
 
         private void SetVisible(int count, bool endTyping)
         {

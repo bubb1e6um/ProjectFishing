@@ -124,7 +124,6 @@ namespace Lochness.EditorTools
                 Voice(Boy, kid, 1.0f, heads[Boy], 0.7f),
                 Voice(Girl, kid, 1.15f, heads[Girl], 0.7f),
                 Voice("Hiker", adult, 1.05f, null, 0.45f),
-                Voice("Camper", adult, 0.95f, null, 0.45f),
                 Voice("Student", adult, 1.12f, null, 0.45f),
                 Voice("Everybody", adult, 1.0f, null, 0.0f));
 
@@ -141,15 +140,23 @@ namespace Lochness.EditorTools
                 Set(crowd, ("stopAfter", 11f), ("fadeOut", 4f));
                 Set(story.GetComponent<SceneTransition>(), ("nextScene", Scene2));
                 FaceAtStart(Root(scene, "Player"), heads[OldMan].position + Vector3.up * 0.1f);
-                // From the very first line the camera is on the old man (asleep while the others chat).
+                // The Camper's lines are the Girl's (with her close-up). From the very first line the camera is on the
+                // old man (asleep while the others chat).
                 DialogueDefinition camp = CopyDialogue("S1_Camp", "G1_Camp");
                 var so = new SerializedObject(camp);
                 SerializedProperty lines = so.FindProperty("lines");
+                bool oldManSpoke = false;
                 for (int i = 0; i < lines.arraySize; i++)
                 {
+                    SerializedProperty speaker = lines.GetArrayElementAtIndex(i).FindPropertyRelative("speaker");
                     SerializedProperty cam = lines.GetArrayElementAtIndex(i).FindPropertyRelative("cameraId");
-                    if (!string.IsNullOrEmpty(cam.stringValue)) break;
-                    cam.stringValue = "Cam_OldMan";
+                    if (speaker.stringValue == "Camper")
+                    {
+                        speaker.stringValue = Girl;
+                        cam.stringValue = "Cam_Girl";
+                    }
+                    oldManSpoke |= speaker.stringValue == OldMan;
+                    if (!oldManSpoke && string.IsNullOrEmpty(cam.stringValue)) cam.stringValue = "Cam_OldMan";
                 }
                 so.ApplyModifiedPropertiesWithoutUndo();
                 EditorUtility.SetDirty(camp);
@@ -233,8 +240,8 @@ namespace Lochness.EditorTools
             var frames = new List<(CanvasGroup group, float hold)>
             {
                 (CreditsFrame(go.transform, "Title", ("Loch Ness Fishing", 120, 0f, true)), 3f),
-                (Person(go.transform, "Toktogulov Arsen", "Coder, game design", 0f), 2f),
-                (Person(go.transform, "Djairbekov Chyngyz", "3D artist, game design", 0f), 2f),
+                (Person(go.transform, "Toktogulov \"bubb1e\" Arsen", "Coder, game design", 0f), 2f),
+                (Person(go.transform, "Djairbekov \"chedsaw\" Chyngyz", "3D artist, game design", 0f), 2f),
                 (Person(go.transform, "Iskenderov Arsen", "Scriptwriter", 0f), 2f),
             };
             CanvasGroup last = Person(go.transform, "Salmin Abdulrahman", "Sound designer", 130f);
@@ -326,6 +333,7 @@ namespace Lochness.EditorTools
             QuestDefinition qLeave = Load<QuestDefinition>($"{StoryData}/Quests/Quest_S2_Leave.asset"); // the front door
             QuestDefinition qGear = CopyQuest($"{StoryData}/Quests/Quest_S2_Gear.asset", "G2_Gear", qLeave);
             QuestDefinition qFridge = CopyQuest($"{StoryData}/Quests/Quest_S2_Fridge.asset", "G2_Fridge", null); // no cooking quests
+            Set(qFridge, ("screenHint", "")); // no "Look at things and press [E]" at the start
 
             var dWake = Load<DialogueDefinition>($"{StoryData}/Dialogues/Dialogue_S2_WakeUp.asset");
             var dFridge = Load<DialogueDefinition>($"{StoryData}/Dialogues/Dialogue_S2_Fridge.asset");
@@ -579,6 +587,12 @@ namespace Lochness.EditorTools
             var mc = model.AddComponent<MeshCollider>();
             mc.sharedMesh = model.GetComponent<MeshFilter>().sharedMesh;
             Set(monster, ("distance", 15f), ("sinkDepth", 8f));
+            // The empty click scares it under; it comes back up further away once the revolver is loaded and swims
+            // slowly at the boat — time for the three shots.
+            GameEvent resurfaced = Ev("Game_MonsterResurfaced", "Scene 3: the monster comes back up after the revolver is loaded.");
+            Set(monster, ("diveEvent", Load<GameEvent>("Assets/_Data/Events/RevolverDryFired.asset")), ("diveDuration", 1.2f),
+                ("resurfaceEvent", Load<GameEvent>("Assets/_Data/Events/RevolverLoaded.asset")), ("resurfaceDelay", 1.2f),
+                ("resurfaceDistance", 16f), ("approachSpeed", 0.6f), ("closestDistance", 9f), ("resurfacedEvent", resurfaced));
 
             // The hump coming at the boat out of the fog: the creature itself, neck up.
             Transform approach = Root(scene, "Story").transform.Find("Approach");
@@ -624,6 +638,8 @@ namespace Lochness.EditorTools
             Set(approachSound, ("triggerEvent", revolverReady), ("delay", 1.5f), ("follow", approachBody));
             EventSound roar = Sound(sounds, "MonsterSurfacing", Vector3.zero, Clip("horrorSound (1)"), 1f, min: 8f, max: 120f);
             Set(roar, ("triggerEvent", surfacing), ("follow", body));
+            EventSound roarAgain = Sound(sounds, "MonsterResurfacing", Vector3.zero, Clip("horrorSound (1)"), 1f, min: 8f, max: 120f);
+            Set(roarAgain, ("triggerEvent", Load<GameEvent>($"{DataFolder}/Events/Game_MonsterResurfaced.asset")), ("follow", body));
 
             _ = lake;
             Save(scene);
@@ -639,7 +655,6 @@ namespace Lochness.EditorTools
             GameEvent bootStored = StoryEvent("Story_BootStored");
             GameEvent firstDone = Ev("Game_FirstFishDone", "Scene 3: the first 5 fish are in the bag — the oars vanish.");
             GameEvent oarsGone = Ev("Game_OarsVanished", "Scene 3: the oars vanished while the player wasn't looking.");
-            GameEvent oarsNoticed = Ev("Game_OarsNoticed", "Scene 3: the player looks at where the oars were.");
             GameEvent lastDone = Ev("Game_LastFishDone", "Scene 3: 5 more fish after the boot — something is out there.");
 
             QuestDefinition q3 = FishQuest("G3_Fish3", "Just a Few More", 5, lastDone, null);
@@ -650,29 +665,32 @@ namespace Lochness.EditorTools
             Set(qs.GetComponent<QuestManager>(), ("startingQuests", new Object[] { q1 }));
             Set(qs.AddComponent<QuestGiver>(), ("quest", q3), ("giveOnEvent", bootStored), ("eventDelay", 1.5f));
 
-            // The oars: gone the first moment the player looks away; noticed when he looks back.
+            // The oars: gone the first moment the player looks away; Arthur notices at once.
             Transform boat = Root(scene, "RowBoat").transform;
             Set(story.AddComponent<VanishWhenUnseen>(), ("triggerEvent", firstDone), ("delay", 3f),
                 ("targets", new Object[] { boat.Find("OarlockL").gameObject, boat.Find("OarlockR").gameObject }),
                 ("disable", new Object[] { boat.GetComponent<BoatRowingController>() }),
-                ("maxWait", 40f), ("vanishedEvent", oarsGone), ("noticedEvent", oarsNoticed), ("minUnseen", 1.5f), ("maxNotice", 30f));
+                ("maxWait", 40f), ("vanishedEvent", oarsGone));
             DialogueDefinition dOars = DlgLines("G3_OarsGone",
-                (Arthur, "Wait a minute..."),
-                (Arthur, "Where in the hell are my oars?!"),
+                (Arthur, "Wait... Where in the hell are my oars?!"),
                 (Arthur, "Damn it... Well, the fish ain't gonna catch themselves."));
 
             GameObject ds = Root(scene, "DialogueSystem");
-            Set(ds.AddComponent<DialogueTrigger>(), ("dialogue", dOars), ("triggerEvent", oarsNoticed), ("delay", 0.3f), ("interrupt", true));
+            Set(ds.AddComponent<DialogueTrigger>(), ("dialogue", dOars), ("triggerEvent", oarsGone), ("delay", 0.2f), ("interrupt", true));
             // "Hey... Mr. Fish..? Is anyone here?" — now after the last fish, not right after the boot.
             // The bullets are in the tackle box now, not in a backpack.
             DialogueDefinition dEmpty = CopyDialogue("S3_RevolverEmpty", "G3_RevolverEmpty",
                 ("The bullets... they're in my backpack!", "The bullets... they're in my tackle box!"));
+            // The boot: only the Timberlands lines.
+            DialogueDefinition dBoot = CopyDialogue("S3_Boot", "G3_Boot");
+            KeepLines(dBoot, "Oh yeah, one more pair of free Timberlands.", "My size, bitch.");
             foreach (DialogueTrigger t in ds.GetComponents<DialogueTrigger>())
             {
                 var so = new SerializedObject(t);
                 Object d = so.FindProperty("dialogue").objectReferenceValue;
                 if (d != null && d.name == "Dialogue_S3_Shadow") Set(t, ("triggerEvent", lastDone), ("delay", 2.5f));
                 if (d != null && d.name == "Dialogue_S3_RevolverEmpty") Set(t, ("dialogue", dEmpty));
+                if (d != null && d.name == "Dialogue_S3_Boot") Set(t, ("dialogue", dBoot));
             }
             TackleBox(boat);
 
@@ -699,6 +717,18 @@ namespace Lochness.EditorTools
             box.size = mesh.size;
             box.center = bag.InverseTransformPoint(model.transform.TransformPoint(mesh.center));
             Set(bag.GetComponent<FishBag>(), ("prompt", "[E] Put the fish in the tackle box"));
+        }
+
+        private static void KeepLines(DialogueDefinition d, params string[] keep)
+        {
+            var so = new SerializedObject(d);
+            SerializedProperty lines = so.FindProperty("lines");
+            for (int i = lines.arraySize - 1; i >= 0; i--)
+                if (System.Array.IndexOf(keep, lines.GetArrayElementAtIndex(i).FindPropertyRelative("text").stringValue) < 0)
+                    lines.DeleteArrayElementAtIndex(i);
+            if (lines.arraySize != keep.Length) Debug.LogError("Assemble Game Scenes: not all kept lines found in " + d.name, d);
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(d);
         }
 
         private static DialogueDefinition CopyDialogue(string source, string name, params (string from, string to)[] replace)
@@ -734,6 +764,8 @@ namespace Lochness.EditorTools
             return q;
         }
 
+        private const float FishScale = 1.5f; // the models are life-size; a bit bigger reads better on the hook
+
         /// <summary>Prefabs of the arctic char and the northern pike, hung by the mouth like the sea trout.</summary>
         private static Object[] FishVariants()
         {
@@ -742,6 +774,7 @@ namespace Lochness.EditorTools
             string troutPath = $"{PrefabsFolder}/SeaTrout.prefab";
             GameObject troutContents = PrefabUtility.LoadPrefabContents(troutPath);
             Transform troutModel = troutContents.transform.GetChild(0);
+            troutModel.localScale = Vector3.one * FishScale;
             Bounds tb = RendererBounds(troutContents);
             troutModel.localPosition += Vector3.up * (mouthAbovePivot - (tb.max.y - troutContents.transform.position.y));
             tb = RendererBounds(troutContents);
@@ -756,6 +789,7 @@ namespace Lochness.EditorTools
                 var fish = (GameObject)PrefabUtility.InstantiatePrefab(Load<GameObject>($"{FishFolder}/{model}.fbx"));
                 fish.transform.SetParent(root.transform, false);
                 fish.transform.localRotation = troutRotation;
+                fish.transform.localScale = Vector3.one * FishScale;
                 Bounds b = RendererBounds(fish);
                 // The mouth (top) where the trout's is.
                 fish.transform.localPosition = new Vector3(tb.center.x - b.center.x, tb.max.y - b.max.y, tb.center.z - b.center.z);

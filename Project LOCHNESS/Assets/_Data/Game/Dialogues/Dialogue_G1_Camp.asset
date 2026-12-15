@@ -22,12 +22,12 @@ MonoBehaviour:
     holdTime: -1
     lineEvent: {fileID: 0}
     cameraId: Cam_OldMan
-  - speaker: Camper
+  - speaker: Girl
     text: Hahaha! No way!
     charactersPerSecond: 0
     holdTime: -1
     lineEvent: {fileID: 0}
-    cameraId: Cam_OldMan
+    cameraId: Cam_Girl
   - speaker: Student
     text: Who took the last marshmallow? Come on...
     charactersPerSecond: 0

@@ -21,7 +21,7 @@ MonoBehaviour:
     required: 1
     alwaysShowProgress: 0
     hideProgress: 0
-  screenHint: Look at things and press [E] to use them
+  screenHint: 
   startCutsceneId: 
   startedEvent: {fileID: 0}
   completeDelay: 0.5

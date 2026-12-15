@@ -9,7 +9,7 @@ namespace Lochness.Story
     /// <summary>
     /// The end of the game: on <see cref="triggerEvent"/> the scene fades to black (<see cref="ScreenFader"/>), then
     /// the <see cref="frames"/> (the game's title, then the credits) are shown one after another on the black screen,
-    /// each fading in, holding for its time and fading out to black. The last frame stays on screen.
+    /// each fading in, holding for its time and fading out to black. After the last one the screen stays black.
     /// Controls are blocked. The frames live on a canvas above the fader (sorting order &gt; 1000).
     /// </summary>
     public class CreditsRoll : MonoBehaviour
@@ -82,9 +82,8 @@ namespace Lochness.Story
                 if (g == null) continue;
                 yield return Fade(g, 0f, 1f);
                 yield return new WaitForSecondsRealtime(frames[i].hold);
-                if (i == frames.Length - 1) break; // the last frame stays
                 yield return Fade(g, 1f, 0f);
-                yield return new WaitForSecondsRealtime(blackBetween);
+                if (i < frames.Length - 1) yield return new WaitForSecondsRealtime(blackBetween);
             }
             IsRolling = false;
         }

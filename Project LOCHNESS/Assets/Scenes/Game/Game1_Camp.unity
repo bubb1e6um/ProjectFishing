@@ -564,65 +564,6 @@ MonoBehaviour:
       BarrelClipping: 0.25
       Anamorphism: 0
   BlendHint: 0
---- !u!1 &225426126
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 225426127}
-  - component: {fileID: 225426128}
-  m_Layer: 0
-  m_Name: CrowdChatter
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &225426127
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 225426126}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.03537625, y: 1.4094629, z: 1.9752456}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 703784412}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &225426128
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 225426126}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d87e86fe32403f24a85decb14d4a2325, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Lochness.Audio.EventSound
-  clip: {fileID: 8300000, guid: 250dbd647e52d674a8de590453575e2f, type: 3}
-  volume: 0.35
-  pitch: 1
-  loop: 1
-  playOnStart: 1
-  triggerEvent: {fileID: 0}
-  delay: 0
-  fadeIn: 1
-  stopEvent: {fileID: 0}
-  fadeOut: 4
-  stopAfter: 11
-  positional: 1
-  minDistance: 3
-  maxDistance: 25
-  follow: {fileID: 0}
 --- !u!1001 &315165499
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6358,6 +6299,65 @@ MonoBehaviour:
     m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 
+--- !u!1 &685564094
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 685564095}
+  - component: {fileID: 685564096}
+  m_Layer: 0
+  m_Name: ForestAmbience
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &685564095
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 685564094}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.03537625, y: 0.40946293, z: -0.024754405}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1262383193}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &685564096
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 685564094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d87e86fe32403f24a85decb14d4a2325, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Lochness.Audio.EventSound
+  clip: {fileID: 8300000, guid: a2a93e5353adc8344a5f7925a09bf7bc, type: 3}
+  volume: 0.22
+  pitch: 1
+  loop: 1
+  playOnStart: 1
+  triggerEvent: {fileID: 0}
+  delay: 0
+  fadeIn: 3
+  stopEvent: {fileID: 0}
+  fadeOut: 1.5
+  stopAfter: 0
+  positional: 0
+  minDistance: 2
+  maxDistance: 40
+  follow: {fileID: 0}
 --- !u!1 &690009894
 GameObject:
   m_ObjectHideFlags: 0
@@ -6409,40 +6409,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &703784411
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 703784412}
-  m_Layer: 0
-  m_Name: Sounds
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &703784412
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 703784411}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1590115633}
-  - {fileID: 2100477234}
-  - {fileID: 225426127}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &921396736
@@ -7270,6 +7236,65 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1143626905}
   m_Mesh: {fileID: 4118290067322578435, guid: 528e9b2377d254446b8d8b49efa82eca, type: 3}
+--- !u!1 &1223669735
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1223669736}
+  - component: {fileID: 1223669737}
+  m_Layer: 0
+  m_Name: Campfire
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1223669736
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1223669735}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.03537625, y: 0.8094629, z: -0.024754405}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1262383193}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1223669737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1223669735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d87e86fe32403f24a85decb14d4a2325, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Lochness.Audio.EventSound
+  clip: {fileID: 8300000, guid: 21624ed95305a24449ea26587417c8da, type: 3}
+  volume: 0.9
+  pitch: 1
+  loop: 1
+  playOnStart: 1
+  triggerEvent: {fileID: 0}
+  delay: 0
+  fadeIn: 0
+  stopEvent: {fileID: 0}
+  fadeOut: 1.5
+  stopAfter: 0
+  positional: 1
+  minDistance: 1.5
+  maxDistance: 22
+  follow: {fileID: 0}
 --- !u!1001 &1256272028
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7780,6 +7805,99 @@ MonoBehaviour:
   headBone: {fileID: 1256272030}
   angle: 7
   frequency: 3.5
+--- !u!1 &1257834796
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1257834797}
+  - component: {fileID: 1257834798}
+  m_Layer: 0
+  m_Name: CrowdChatter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1257834797
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1257834796}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.03537625, y: 1.4094629, z: 1.9752456}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1262383193}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1257834798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1257834796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d87e86fe32403f24a85decb14d4a2325, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Lochness.Audio.EventSound
+  clip: {fileID: 8300000, guid: 250dbd647e52d674a8de590453575e2f, type: 3}
+  volume: 0.35
+  pitch: 1
+  loop: 1
+  playOnStart: 1
+  triggerEvent: {fileID: 0}
+  delay: 0
+  fadeIn: 1
+  stopEvent: {fileID: 0}
+  fadeOut: 4
+  stopAfter: 11
+  positional: 1
+  minDistance: 3
+  maxDistance: 25
+  follow: {fileID: 0}
+--- !u!1 &1262383192
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1262383193}
+  m_Layer: 0
+  m_Name: Sounds
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1262383193
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1262383192}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1223669736}
+  - {fileID: 685564095}
+  - {fileID: 1257834797}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1283713643
 GameObject:
   m_ObjectHideFlags: 0
@@ -7943,6 +8061,7 @@ MonoBehaviour:
   holdPerCharacter: 0.03
   gapBetweenLines: 0.15
   ui: {fileID: 110063146}
+  clickToContinue: 1
   debugLog: 1
 --- !u!4 &1299009972
 Transform:
@@ -8008,11 +8127,6 @@ MonoBehaviour:
   - speaker: Hiker
     clip: {fileID: 8300000, guid: f0f0e89ef8ec05b41a289f87bbc1dcd8, type: 3}
     pitch: 1.05
-    source: {fileID: 0}
-    volume: 0.45
-  - speaker: Camper
-    clip: {fileID: 8300000, guid: f0f0e89ef8ec05b41a289f87bbc1dcd8, type: 3}
-    pitch: 0.95
     source: {fileID: 0}
     volume: 0.45
   - speaker: Student
@@ -8207,65 +8321,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!1 &1590115632
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1590115633}
-  - component: {fileID: 1590115634}
-  m_Layer: 0
-  m_Name: Campfire
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1590115633
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1590115632}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.03537625, y: 0.8094629, z: -0.024754405}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 703784412}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1590115634
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1590115632}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d87e86fe32403f24a85decb14d4a2325, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Lochness.Audio.EventSound
-  clip: {fileID: 8300000, guid: 21624ed95305a24449ea26587417c8da, type: 3}
-  volume: 0.9
-  pitch: 1
-  loop: 1
-  playOnStart: 1
-  triggerEvent: {fileID: 0}
-  delay: 0
-  fadeIn: 0
-  stopEvent: {fileID: 0}
-  fadeOut: 1.5
-  stopAfter: 0
-  positional: 1
-  minDistance: 1.5
-  maxDistance: 22
-  follow: {fileID: 0}
 --- !u!1 &1638874097
 GameObject:
   m_ObjectHideFlags: 0
@@ -8920,65 +8975,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2081194401}
   m_Mesh: {fileID: -5257255947339148878, guid: 528e9b2377d254446b8d8b49efa82eca, type: 3}
---- !u!1 &2100477233
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2100477234}
-  - component: {fileID: 2100477235}
-  m_Layer: 0
-  m_Name: ForestAmbience
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2100477234
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2100477233}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.03537625, y: 0.40946293, z: -0.024754405}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 703784412}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2100477235
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2100477233}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d87e86fe32403f24a85decb14d4a2325, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Lochness.Audio.EventSound
-  clip: {fileID: 8300000, guid: a2a93e5353adc8344a5f7925a09bf7bc, type: 3}
-  volume: 0.22
-  pitch: 1
-  loop: 1
-  playOnStart: 1
-  triggerEvent: {fileID: 0}
-  delay: 0
-  fadeIn: 3
-  stopEvent: {fileID: 0}
-  fadeOut: 1.5
-  stopAfter: 0
-  positional: 0
-  minDistance: 2
-  maxDistance: 40
-  follow: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -8997,4 +8993,4 @@ SceneRoots:
   - {fileID: 1004297421}
   - {fileID: 1256272028}
   - {fileID: 315165499}
-  - {fileID: 703784412}
+  - {fileID: 1262383193}

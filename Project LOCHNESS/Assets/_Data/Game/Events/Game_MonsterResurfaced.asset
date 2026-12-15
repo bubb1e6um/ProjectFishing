@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d5bfd04aaa95c9b4888b6f668e3f7815, type: 3}
-  m_Name: Game_OarsNoticed
+  m_Name: Game_MonsterResurfaced
   m_EditorClassIdentifier: Assembly-CSharp::Lochness.Events.GameEvent
-  description: 'Scene 3: the player looks at where the oars were.'
+  description: 'Scene 3: the monster comes back up after the revolver is loaded.'
   debugLog: 0

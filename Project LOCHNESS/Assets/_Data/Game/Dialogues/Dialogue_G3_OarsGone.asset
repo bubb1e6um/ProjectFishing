@@ -17,13 +17,7 @@ MonoBehaviour:
   keepCameraAtEnd: 0
   lines:
   - speaker: Arthur
-    text: Wait a minute...
-    charactersPerSecond: 0
-    holdTime: -1
-    lineEvent: {fileID: 0}
-    cameraId: 
-  - speaker: Arthur
-    text: Where in the hell are my oars?!
+    text: Wait... Where in the hell are my oars?!
     charactersPerSecond: 0
     holdTime: -1
     lineEvent: {fileID: 0}
