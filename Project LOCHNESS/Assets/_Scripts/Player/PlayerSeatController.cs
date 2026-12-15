@@ -31,6 +31,8 @@ namespace Lochness.Player
         public BoatSeat CurrentSeat { get; private set; }
         public bool IsSeated => CurrentSeat != null && _transition == null;
         public bool IsTransitioning => _transition != null;
+        /// <summary>While true, F does nothing: the story keeps the player seated (breakfast, the boat ride).</summary>
+        public bool Locked { get; set; }
 
         /// <summary>Raised once the player has fully sat down.</summary>
         public event Action<BoatSeat> Seated;
@@ -49,7 +51,7 @@ namespace Lochness.Player
 
         private void Update()
         {
-            if (_transition != null || !_input.SitPressed) return;
+            if (Locked || _transition != null || !_input.SitPressed) return;
 
             if (CurrentSeat != null)
             {
@@ -63,8 +65,14 @@ namespace Lochness.Player
         {
             if (CurrentSeat != null || _transition != null) return false;
 
-            BoatSeat seat = FindNearestSeat();
-            if (seat == null || !seat.TryOccupy(gameObject)) return false;
+            return TrySit(FindNearestSeat());
+        }
+
+        /// <summary>Sits on this seat wherever the player is (scripted: the chair at breakfast, the boat).</summary>
+        public bool TrySit(BoatSeat seat)
+        {
+            if (seat == null || CurrentSeat != null || _transition != null) return false;
+            if (!seat.TryOccupy(gameObject)) return false;
 
             CurrentSeat = seat;
             _transition = StartCoroutine(SitRoutine(seat));

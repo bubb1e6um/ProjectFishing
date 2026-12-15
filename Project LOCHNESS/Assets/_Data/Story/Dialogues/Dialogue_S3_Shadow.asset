@@ -29,7 +29,7 @@ MonoBehaviour:
     lineEvent: {fileID: 0}
     cameraId: 
   - speaker: Arthur
-    text: I have a gun! Don't mess with me, n***a!
+    text: I got a gun! Don't you mess with me, ya slimy varmint!
     charactersPerSecond: 65
     holdTime: 1.2
     lineEvent: {fileID: 0}

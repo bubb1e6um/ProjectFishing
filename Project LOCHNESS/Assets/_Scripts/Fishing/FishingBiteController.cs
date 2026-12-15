@@ -31,6 +31,8 @@ namespace Lochness.Fishing
         [Header("Fish")]
         [Tooltip("Fish prefab; its pivot is the mouth, the body hangs down from it.")]
         [SerializeField] private GameObject fishPrefab;
+        [Tooltip("Other kinds of fish (same pivot convention). Each bite picks one of these or the fish prefab at random.")]
+        [SerializeField] private GameObject[] fishVariants;
         [Tooltip("Where the fish's mouth sits on the hook (hook local space; the hook bend is at about y = -0.3).")]
         [SerializeField] private Vector3 fishLocalPosition = new(0f, -0.27f, 0.085f);
         [Tooltip("Extra rotation of the fish relative to the hook (degrees).")]
@@ -230,13 +232,21 @@ namespace Lochness.Fishing
 
         private void SpawnFish()
         {
-            GameObject prefab = _catchOverride != null ? _catchOverride : fishPrefab;
+            GameObject prefab = _catchOverride != null ? _catchOverride : RandomFish();
             if (prefab == null) return;
             _onHookIsOverride = _catchOverride != null;
             Transform hook = _rod.Hook.transform;
             _fish = Instantiate(prefab, hook);
             _fish.transform.SetLocalPositionAndRotation(fishLocalPosition, Quaternion.Euler(fishLocalEuler));
             _fish.SetActive(_rod.IsVisible);
+        }
+
+        private GameObject RandomFish()
+        {
+            int variants = fishVariants != null ? fishVariants.Length : 0;
+            int pick = UnityEngine.Random.Range(0, variants + 1); // 0 = fishPrefab
+            GameObject chosen = pick == 0 ? fishPrefab : fishVariants[pick - 1];
+            return chosen != null ? chosen : fishPrefab;
         }
 
         private void DestroyFish()

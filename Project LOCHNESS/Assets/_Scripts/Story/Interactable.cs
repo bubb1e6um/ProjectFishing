@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Lochness.Audio;
 using Lochness.Events;
 using UnityEngine;
 
@@ -26,6 +27,9 @@ namespace Lochness.Story
         [SerializeField] private bool singleUse = true;
         [Tooltip("Hide the whole object after use (picked up).")]
         [SerializeField] private bool hideOnUse;
+        [Tooltip("Sound played here when used (3D: louder closer).")]
+        [SerializeField] private AudioClip useSound;
+        [SerializeField, Range(0f, 1f)] private float useVolume = 0.8f;
 
         private bool _active;
 
@@ -54,6 +58,7 @@ namespace Lochness.Story
         {
             if (!IsUsable) return false;
             if (singleUse) _active = false;
+            if (useSound != null) SoundUtil.PlayAt(useSound, transform.position, useVolume, 1f, 12f);
             if (useEvent != null) useEvent.Raise();
             if (hideOnUse) gameObject.SetActive(false);
             return true;

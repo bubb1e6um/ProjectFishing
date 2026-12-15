@@ -17,7 +17,7 @@ MonoBehaviour:
   keepCameraAtEnd: 0
   lines:
   - speaker: Arthur
-    text: I warned you, n***a!
+    text: I warned ya, ya ugly sumbitch!
     charactersPerSecond: 0
     holdTime: 0.9
     lineEvent: {fileID: 0}

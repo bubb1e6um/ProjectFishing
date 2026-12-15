@@ -761,14 +761,14 @@ namespace Lochness.EditorTools
             DialogueDefinition shadow = Dlg("S3_Shadow", Tense, shadowLines,
                 L(Arthur, "Hey... Mr. Fish..?", 0f, 1.2f),
                 L(Arthur, "Is anyone here?", 0f, 1.2f),
-                L(Arthur, "I have a gun! Don't mess with me, n***a!", Panic, 1.2f));
+                L(Arthur, "I got a gun! Don't you mess with me, ya slimy varmint!", Panic, 1.2f));
             DialogueDefinition empty = Dlg("S3_RevolverEmpty", Panic, null,
                 L(Arthur, "Damn it! It's empty!", 0f, 0.9f),
                 L("", "The bullets... they're in my backpack!", 0f, 1.2f));
             var hitBarks = new Object[]
             {
                 Dlg("S3_Hit_1", Panic, null, L(Arthur, "Try this, motherfucker!", 0f, 0.9f)),
-                Dlg("S3_Hit_2", Panic, null, L(Arthur, "I warned you, n***a!", 0f, 0.9f)),
+                Dlg("S3_Hit_2", Panic, null, L(Arthur, "I warned ya, ya ugly sumbitch!", 0f, 0.9f)),
             };
 
             // ---- quests & dialogues wiring
