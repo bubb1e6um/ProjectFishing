@@ -581,18 +581,18 @@ namespace Lochness.EditorTools
             model.name = "MonsterModel";
             model.transform.SetParent(body, false);
             model.transform.localPosition = new Vector3(0f, -body.localPosition.y - 0.7f, 0f);
-            // The model looks along −Z, the monster faces the boat along +Z: turned three-quarters, so its neck and
-            // body show in profile while the head still looks at the boat.
-            model.transform.localRotation = Quaternion.Euler(0f, 130f, 0f);
+            // The model looks along −Z, the monster faces the player along +Z: turned around, face to face.
+            model.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
             var mc = model.AddComponent<MeshCollider>();
             mc.sharedMesh = model.GetComponent<MeshFilter>().sharedMesh;
-            Set(monster, ("distance", 15f), ("sinkDepth", 8f));
-            // The empty click scares it under; it comes back up further away once the revolver is loaded and swims
-            // slowly at the boat — time for the three shots.
+            Set(monster, ("distance", 26f), ("sinkDepth", 8f));
+            // It comes up 26 m away and swims at the player; the first empty click scares it under; it comes back
+            // up 5 s after the revolver is loaded and swims at the player again — three shots, or the end at 2 m.
             GameEvent resurfaced = Ev("Game_MonsterResurfaced", "Scene 3: the monster comes back up after the revolver is loaded.");
             Set(monster, ("diveEvent", Load<GameEvent>("Assets/_Data/Events/RevolverDryFired.asset")), ("diveDuration", 1.2f),
-                ("resurfaceEvent", Load<GameEvent>("Assets/_Data/Events/RevolverLoaded.asset")), ("resurfaceDelay", 1.2f),
-                ("resurfaceDistance", 16f), ("approachSpeed", 0.6f), ("closestDistance", 9f), ("resurfacedEvent", resurfaced));
+                ("resurfaceEvent", Load<GameEvent>("Assets/_Data/Events/RevolverLoaded.asset")), ("resurfaceDelay", 5f),
+                ("approachSpeed", 1f), ("reachDistance", 2f), ("resurfacedEvent", resurfaced),
+                ("reachedEvent", Load<GameEvent>("Assets/_Data/Events/MonsterKilled.asset")));
 
             // The hump coming at the boat out of the fog: the creature itself, neck up.
             Transform approach = Root(scene, "Story").transform.Find("Approach");
@@ -603,7 +603,10 @@ namespace Lochness.EditorTools
             swimmer.transform.SetParent(approachBody, false);
             swimmer.transform.localPosition = new Vector3(0f, -1.6f, 0f);
             swimmer.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
-            Set(approach.GetComponent<SubmergedShape>(), ("depth", 7.5f));
+            // The monster itself comes straight up and at the player now: the hump stays unused.
+            Set(approach.GetComponent<SubmergedShape>(), ("depth", 7.5f), ("triggerEvent", null), ("finishedEvent", null));
+            Set(monster, ("appearEvent", Load<GameEvent>("Assets/_Data/Story/Events/Story_RevolverReady.asset")),
+                ("appearDelay", 1.5f), ("risingEvent", Load<GameEvent>("Assets/_Data/Story/Events/Story_MonsterSurfacing.asset")));
 
             // ---- logic
             GameObject story = Root(scene, "Story");
@@ -716,6 +719,8 @@ namespace Lochness.EditorTools
             var box = bag.GetComponent<BoxCollider>();
             box.size = mesh.size;
             box.center = bag.InverseTransformPoint(model.transform.TransformPoint(mesh.center));
+            // Only for aiming at it (E): a solid box would push the boat when a hooked fish swings into it.
+            box.isTrigger = true;
             Set(bag.GetComponent<FishBag>(), ("prompt", "[E] Put the fish in the tackle box"));
         }
 

@@ -615,14 +615,14 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 76
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Toktogulov "bubb1e" Arsen
+  m_Text: Arsen "bubb1e" Toktogulov
 --- !u!222 &123493801
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1732,14 +1732,14 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 76
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Kerimbekov Tilek
+  m_Text: 'Tilek Kerimbekov '
 --- !u!222 &440076302
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -7130,14 +7130,14 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 76
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Djairbekov "chedsaw" Chyngyz
+  m_Text: 'Chyngyz "chedsaw" Dzhairbekov '
 --- !u!222 &895634926
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8023,14 +8023,14 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 76
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Salmin Abdulrahman
+  m_Text: 'Abdulrahman Salmin '
 --- !u!222 &1109517825
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -10146,14 +10146,14 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 76
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Iskenderov Arsen
+  m_Text: 'Arsen Iskenderov '
 --- !u!222 &1935979633
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -10225,7 +10225,7 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 120
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1

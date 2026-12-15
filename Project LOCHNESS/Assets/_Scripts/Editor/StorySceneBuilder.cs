@@ -795,10 +795,9 @@ namespace Lochness.EditorTools
 
             // ---- monster: rises (jumps out) right where the approaching hump dived
             GameObject monsterGo = GameObject.Find("Monster");
-            Set(monsterGo.GetComponent<Monster>(), ("appearEvent", surfacing), ("appearDelay", 0.1f), ("distance", 11f), ("riseDuration", 0.8f), ("sinkDepth", 7f));
+            Set(monsterGo.GetComponent<Monster>(), ("appearEvent", surfacing), ("appearDelay", 0.1f), ("distance", 26f), ("riseDuration", 0.8f), ("sinkDepth", 7f));
 
             // ---- story objects
-            Transform boatT = GameObject.Find("RowBoat").transform;
             GameObject story = new GameObject("Story");
             Set(story.AddComponent<AtmosphereShift>(), ("triggerEvent", fishDone), ("duration", 30f));
             Set(story.AddComponent<SpecialCatch>(), ("bite", bite), ("catchPrefab", bootPrefab), ("armEvent", bootArmed), ("biteDelay", 5f),
@@ -810,13 +809,17 @@ namespace Lochness.EditorTools
             Material hump = Mat("Hump", new Color(0.06f, 0.08f, 0.07f), smoothness: 0.6f);
             // A long shape passing the boat on the left, glimpsed from the corner of the eye.
             GameObject pass = Hump(story.transform, "ShadowPass", hump);
-            Set(pass.AddComponent<SubmergedShape>(), ("triggerEvent", bootStored), ("delay", 2.5f), ("anchor", boatT),
-                ("from", new Vector3(14f, 0f, -34f)), ("to", new Vector3(12f, 0f, 16f)), ("duration", 10f),
+            // Appears 26 m away in the left part of the screen and swims off past its left edge.
+            Set(pass.AddComponent<SubmergedShape>(), ("triggerEvent", bootStored), ("delay", 2.5f),
+                ("startDistance", 26f), ("startScreenX", 0.3f), ("endDistance", 26f), ("endScreenX", -0.3f),
+                ("preferSide", -1), ("duration", 10f),
                 ("surfaceHeight", -0.15f), ("depth", 2.5f), ("riseFraction", 0.15f), ("sinkAtEnd", true));
             // Coming straight at the boat from the fog, then diving — and the monster jumps out.
             GameObject approach = Hump(story.transform, "Approach", hump);
-            Set(approach.AddComponent<SubmergedShape>(), ("triggerEvent", revolverReady), ("delay", 1f), ("anchor", boatT),
-                ("from", new Vector3(0f, 0f, -42f)), ("to", new Vector3(0f, 0f, -12f)), ("duration", 8f),
+            // 26 m away where the player looks, straight at them.
+            Set(approach.AddComponent<SubmergedShape>(), ("triggerEvent", revolverReady), ("delay", 1f),
+                ("startDistance", 26f), ("startScreenX", 0.5f), ("endDistance", 14f), ("endScreenX", 0.5f),
+                ("preferSide", 0), ("duration", 8f),
                 ("surfaceHeight", 0f), ("depth", 2.5f), ("riseFraction", 0.12f), ("sinkAtEnd", true), ("finishedEvent", surfacing));
 
             Save(scene);

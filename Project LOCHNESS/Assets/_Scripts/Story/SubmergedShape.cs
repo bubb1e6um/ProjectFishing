@@ -1,29 +1,62 @@
+using Lochness.Encounter;
 using Lochness.Events;
 using UnityEngine;
 
 namespace Lochness.Story
 {
     /// <summary>
-    /// Something big moving in the water (placeholder: a dark hump). On <see cref="triggerEvent"/> it surfaces at
-    /// <see cref="from"/>, glides to <see cref="to"/> over <see cref="duration"/> seconds with a slow bob, and then
-    /// either sinks (<see cref="sinkAtEnd"/>) or simply vanishes; raises <see cref="finishedEvent"/> at the end.
-    /// Positions are in the anchor's (the boat's) space, flattened to the water surface; bow = −Z.
+    /// Something big moving in the water (a dark hump / the monster under the surface). On <see cref="triggerEvent"/>
+    /// it surfaces at a start point, glides to an end point over <see cref="duration"/> seconds with a slow bob, and
+    /// then either sinks (<see cref="sinkAtEnd"/>) or simply vanishes; raises <see cref="finishedEvent"/> at the end.
+    /// Placement:
+    /// <list type="bullet">
+    /// <item><see cref="Placement.PlayerView"/> — relative to the player (the main camera) at the moment it starts:
+    /// the start is <see cref="startDistance"/> m away at the horizontal screen place <see cref="startScreenX"/>
+    /// (0 = left edge, 0.5 = centre, 1 = right edge), the end <see cref="endDistance"/> m away at
+    /// <see cref="endScreenX"/> (outside 0..1 = off the screen). It moves around the player along that arc. The whole
+    /// path is checked against the land (<see cref="LakeSpawn"/>); if it crosses the shore, it is turned aside
+    /// (preferring <see cref="preferSide"/>) until it lies on the water.</item>
+    /// <item><see cref="Placement.Anchor"/> — <see cref="from"/> / <see cref="to"/> in the anchor's (the boat's)
+    /// space, flattened to the water surface; bow = −Z.</item>
+    /// </list>
     /// The root stays active (listens to the event); the visible part is <see cref="body"/>.
     /// </summary>
     public class SubmergedShape : MonoBehaviour
     {
+        public enum Placement { PlayerView, Anchor }
+
         [Tooltip("Visible part (renderers); off until triggered.")]
         [SerializeField] private Transform body;
         [Tooltip("Start when this event is raised (once).")]
         [SerializeField] private GameEvent triggerEvent;
         [Tooltip("Seconds between the event and the start.")]
         [SerializeField, Min(0f)] private float delay;
+        [Tooltip("Where the path is laid out: around the player's view (now) or in the boat's space.")]
+        [SerializeField] private Placement placement = Placement.PlayerView;
+
+        [Header("Player view")]
+        [Tooltip("Distance (m) from the player it appears at.")]
+        [SerializeField, Min(0f)] private float startDistance = LakeSpawn.DefaultDistance;
+        [Tooltip("Horizontal screen place it appears at: 0 = left edge, 0.5 = centre, 1 = right edge.")]
+        [SerializeField] private float startScreenX = 0.3f;
+        [Tooltip("Distance (m) from the player at the end.")]
+        [SerializeField, Min(0f)] private float endDistance = LakeSpawn.DefaultDistance;
+        [Tooltip("Horizontal screen place at the end (< 0 = past the left edge, > 1 = past the right edge).")]
+        [SerializeField] private float endScreenX = -0.3f;
+        [Tooltip("Radius (m) of water it needs around itself.")]
+        [SerializeField, Min(0f)] private float footprint = 2f;
+        [Tooltip("If the path crosses land, turn it this way first: −1 left, +1 right.")]
+        [SerializeField, Range(-1, 1)] private int preferSide = -1;
+
+        [Header("Anchor")]
         [Tooltip("Positions are relative to this transform (the boat). Empty = world space.")]
         [SerializeField] private Transform anchor;
         [Tooltip("Start point in anchor space (y ignored). The boat's bow is −Z, the rower's left is +X.")]
         [SerializeField] private Vector3 from = new(14f, 0f, -18f);
         [Tooltip("End point in anchor space (y ignored).")]
         [SerializeField] private Vector3 to = new(12f, 0f, 14f);
+
+        [Header("Motion")]
         [Tooltip("Seconds from start to end.")]
         [SerializeField, Min(0.1f)] private float duration = 6f;
         [Tooltip("Height of the water surface.")]
@@ -42,10 +75,19 @@ namespace Lochness.Story
         [Tooltip("Raised at the end.")]
         [SerializeField] private GameEvent finishedEvent;
 
+        // Path: polar around _origin (player view) or a straight line (anchor).
+        private bool _polar;
+        private Vector3 _origin;
+        private Vector3 _dirFrom;
+        private float _yawSpan;
         private Vector3 _fromWorld;
         private Vector3 _toWorld;
         private float _t;
         private bool _started;
+
+        /// <summary>Where it went under (or will): the end of its path, on the water surface.</summary>
+        public Vector3 EndPoint => _toWorld;
+        public bool HasPlayed => _started;
 
         private void Awake()
         {
@@ -71,12 +113,62 @@ namespace Lochness.Story
         {
             if (_started) return;
             _started = true;
-            _fromWorld = ToWorld(from);
-            _toWorld = ToWorld(to);
+            if (placement == Placement.PlayerView && LakeSpawn.TryGetViewer(out Camera cam, out Vector3 eye, out Vector3 fwd))
+                LayOutAroundPlayer(cam, eye, fwd);
+            else
+            {
+                _polar = false;
+                _fromWorld = ToWorld(from);
+                _toWorld = ToWorld(to);
+            }
             _t = 0f;
             if (body != null) body.gameObject.SetActive(true);
             enabled = true;
             Step();
+        }
+
+        private void LayOutAroundPlayer(Camera cam, Vector3 eye, Vector3 forward)
+        {
+            _polar = true;
+            _origin = LakeSpawn.Flat(eye);
+            _origin.y = waterY;
+            float yawFrom = LakeSpawn.ScreenYaw(cam, startScreenX);
+            float yawTo = LakeSpawn.ScreenYaw(cam, endScreenX);
+            _yawSpan = yawTo - yawFrom;
+            Vector3 baseDir = LakeSpawn.Rotate(forward, yawFrom);
+
+            // Turn the whole path aside until all of it is over the water (the first try is the wanted one).
+            _dirFrom = baseDir;
+            for (int i = 0; i <= 36; i++)
+            {
+                Vector3 dir = LakeSpawn.Rotate(baseDir, LakeSpawn.OffsetAt(i, preferSide));
+                if (!PathOnWater(dir)) continue;
+                _dirFrom = dir;
+                break;
+            }
+            _fromWorld = PolarPoint(0f);
+            _toWorld = PolarPoint(1f);
+        }
+
+        private bool PathOnWater(Vector3 dirFrom)
+        {
+            float arc = Mathf.Abs(_yawSpan) * Mathf.Deg2Rad * Mathf.Max(startDistance, endDistance)
+                        + Mathf.Abs(endDistance - startDistance);
+            int n = Mathf.Clamp(Mathf.CeilToInt(arc / 3f), 1, 40);
+            for (int i = 0; i <= n; i++)
+                if (!LakeSpawn.IsWater(PolarPoint(i / (float)n, dirFrom), waterY, footprint))
+                    return false;
+            return true;
+        }
+
+        private Vector3 PolarPoint(float u) => PolarPoint(u, _dirFrom);
+
+        private Vector3 PolarPoint(float u, Vector3 dirFrom)
+        {
+            Vector3 dir = LakeSpawn.Rotate(dirFrom, _yawSpan * u);
+            Vector3 p = _origin + dir * Mathf.Lerp(startDistance, endDistance, u);
+            p.y = waterY;
+            return p;
         }
 
         private Vector3 ToWorld(Vector3 local)
@@ -101,10 +193,12 @@ namespace Lochness.Story
             if (finishedEvent != null) finishedEvent.Raise();
         }
 
+        private Vector3 PathPoint(float u) => _polar ? PolarPoint(u) : Vector3.Lerp(_fromWorld, _toWorld, u);
+
         private void Step()
         {
             float u = Mathf.Clamp01(_t / duration);
-            Vector3 pos = Vector3.Lerp(_fromWorld, _toWorld, u);
+            Vector3 pos = PathPoint(u);
 
             // 0 → 1 while rising, 1 in the middle, 1 → 0 while sinking.
             float up = riseFraction > 0f ? Mathf.Clamp01(u / riseFraction) : 1f;
@@ -113,9 +207,10 @@ namespace Lochness.Story
             float bob = bobAmplitude * Mathf.Sin(_t * bobFrequency * 2f * Mathf.PI);
             pos.y = waterY + surfaceHeight - depth * (1f - up) + bob * up;
 
-            Vector3 dir = _toWorld - _fromWorld;
+            // Face along the path (its tangent here).
+            Vector3 dir = PathPoint(Mathf.Min(1f, u + 0.01f)) - PathPoint(Mathf.Max(0f, u - 0.01f));
             dir.y = 0f;
-            Quaternion rot = dir.sqrMagnitude > 1e-4f ? Quaternion.LookRotation(dir, Vector3.up) : transform.rotation;
+            Quaternion rot = dir.sqrMagnitude > 1e-6f ? Quaternion.LookRotation(dir, Vector3.up) : transform.rotation;
             transform.SetPositionAndRotation(pos, rot);
         }
     }
